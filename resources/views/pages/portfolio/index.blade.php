@@ -37,7 +37,12 @@
 window.RZA = {
     base: '',
     api: { lead: @json(route('request.store')) },
-    lang: 'fa',
+    lang: @json(app()->getLocale()),
+    langSwitch: @json(url('/lang')),
+    accountUrl: @json(auth()->check() ? route('account') : route('login')),
+    registerUrl: @json(route('register')),
+    accountLabel: @json(auth()->check() ? (app()->isLocale('fa') ? 'حساب من' : 'My account') : (app()->isLocale('fa') ? 'ورود' : 'Sign in')),
+    registerLabel: @json(app()->isLocale('fa') ? 'ثبت‌نام' : 'Create account'),
     blogUrl: @json(route('posts.index')),
     images: { logo: '', more: '' },
     social: {
