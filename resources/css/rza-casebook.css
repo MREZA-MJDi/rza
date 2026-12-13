@@ -344,3 +344,12 @@ body.rza-modal-open { overflow: hidden; }
  .rza-casebook-lower .rza-contact-card { grid-column:auto; }
  .rza-archive-links { flex-wrap:wrap; gap:12px; }
 }
+
+
+body.rza-body:has(.rza-casebook-page) {
+    background:
+        linear-gradient(90deg,rgba(8,6,5,.88),rgba(12,8,6,.68) 48%,rgba(7,5,4,.9)),
+        linear-gradient(180deg,rgba(8,6,5,.15),#0b0806 88%),
+        url('/images/rza-casebook/spirits_cabinet_shelf.webp') center 18% / cover fixed,
+        #0d0907;
+}
