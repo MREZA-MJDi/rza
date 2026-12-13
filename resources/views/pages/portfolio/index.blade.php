@@ -13,9 +13,9 @@
 @endpush
 
 @section('body')
-<div class="app" id="main">
+<div class="app">
     <aside class="side" id="side" aria-label="Portfolio navigation"></aside>
-    <main class="frame" id="main-content" tabindex="-1">
+    <main class="frame" id="main" tabindex="-1">
         <noscript>
             <h1>استودیو دیجیتال RZA</h1>
             <p>برای مشاهده نمونه‌کارها، جاوااسکریپت را فعال کنید.</p>
