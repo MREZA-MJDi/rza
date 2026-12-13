@@ -86,7 +86,7 @@ class PortfolioController extends Controller
             'result' => ['fa' => $project->result, 'en' => $project->result_en ?: 'The English outcome description is being prepared.'],
         ])->values();
 
-        $pageRows = \\App\\Models\\PortfolioPageContent::where('is_published', true)->get();
+        $pageRows = \App\Models\PortfolioPageContent::where('is_published', true)->get();
         $portfolioPages = [];
         foreach ($pageRows as $page) {
             $portfolioPages[$page->page_key][$page->locale] = [
