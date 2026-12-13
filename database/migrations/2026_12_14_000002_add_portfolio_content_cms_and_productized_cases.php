@@ -56,10 +56,8 @@ return new class extends Migration {
             );
         }
 
-        DB::table('projects')->whereIn('title', [
-            'Sila Gallery','Sheykhan Academy','Gil Restaurant','Farzindev','Pay Wallet',
-            'Nova Brand UI','Atlas Dashboard','Reels Pack','Brand Teaser','Growth Campaign'
-        ])->update(['is_published' => false]);
+        // Hide legacy/demo entries so original client or project names are never exposed publicly.
+        DB::table('projects')->update(['is_published' => false]);
 
         $categories = [
             ['name'=>'سامانه‌های فروش','name_en'=>'Commerce Systems','sort'=>1],
