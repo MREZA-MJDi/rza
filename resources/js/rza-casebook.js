@@ -18,6 +18,12 @@
         }));
     }
 
+    // Casebook section tabs
+    const caseTabs = $('.rza-case-tabs a');
+    caseTabs.forEach(tab => tab.addEventListener('click', () => {
+        caseTabs.forEach(item => item.classList.toggle('is-active', item === tab));
+    }));
+
     // Archive filtering and search
     const cards = $$('[data-project-card]');
     const filterButtons = $$('[data-project-filter]');
