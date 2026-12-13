@@ -72,6 +72,12 @@ class PortfolioController extends Controller
             'image' => $project->coverUrl(),
             'video' => '',
             'featured' => (bool) $project->is_featured,
+            'client' => $project->client ?: 'Private client',
+            'year' => optional($project->created_at)->format('Y') ?: date('Y'),
+            'live_url' => $project->demo_url,
+            'source_url' => $project->source_url,
+            'technologies' => $project->techList(),
+            'gallery' => $project->images->map->url()->values()->all(),
         ])->values();
 
         return view('pages.portfolio.index', [
