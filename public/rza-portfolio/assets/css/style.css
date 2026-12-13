@@ -96,3 +96,5 @@ html[dir="ltr"] .stage{letter-spacing:0}
 .side{max-height:calc(100vh - 48px);overflow-y:auto;scrollbar-width:none}
 .side::-webkit-scrollbar{display:none}
 @media(max-width:900px){.side{max-height:none;overflow:visible}}
+
+@media(max-width:900px){.nav a{flex:none;white-space:nowrap}}
