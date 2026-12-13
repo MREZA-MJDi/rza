@@ -23,7 +23,7 @@ class AuthController extends Controller
         }
         Auth::logout();
 
-        return back()->withErrors(['email' => 'ایمیل یا رمز عبور درست نیست.'])->onlyInput('email');
+        return back()->withErrors(['email' => app()->isLocale('fa') ? 'ایمیل یا رمز عبور صحیح نیست.' : 'The email or password is incorrect.'])->onlyInput('email');
     }
 
     public function logout(Request $request)
