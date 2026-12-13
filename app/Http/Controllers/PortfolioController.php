@@ -65,10 +65,11 @@ class PortfolioController extends Controller
 
         $portfolioProjects = $projects->map(fn (Project $project) => [
             'id' => $project->slug,
-            'title' => $project->title,
-            'badge' => $project->badge ?: ($project->category?->name ?? 'Project'),
-            'description' => (string) $project->summary,
-            'category' => $project->category?->name ?? 'Other',
+            'title' => ['fa' => $project->title, 'en' => $project->title_en ?: null],
+            'badge' => ['fa' => $project->badge ?: ($project->category?->name ?? 'پروژه'), 'en' => $project->badge_en ?: ($project->category?->name_en ?: null)],
+            'description' => ['fa' => (string) $project->summary, 'en' => $project->summary_en ?: null],
+            'body' => ['fa' => (string) $project->body, 'en' => $project->body_en ?: null],
+            'category' => ['fa' => $project->category?->name ?? 'سایر', 'en' => $project->category?->name_en ?: null],
             'tech' => $project->techList(),
             'image' => $project->coverUrl(),
             'gallery' => $project->images->map->url()->values()->all(),
@@ -92,32 +93,9 @@ class PortfolioController extends Controller
     public function show(Project $project)
     {
         abort_unless($project->is_published, 404);
-        $project->load('category', 'images');
 
-        $gallery = $project->images->map->url()->values()->all();
-        $cover = $project->coverUrl();
-        if ($cover) {
-            array_unshift($gallery, $cover);
-        }
-
-        $projectData = [
-            'slug' => $project->slug,
-            'name' => $project->title,
-            'type' => $project->badge ?: ($project->category?->name ?? 'Project'),
-            'summary' => (string) $project->summary,
-            'body' => (string) $project->body,
-            'image' => $cover,
-            'video' => '',
-            'live_url' => $project->demo_url,
-            'source_url' => $project->source_url,
-            'technologies' => $project->techList(),
-            'features' => [],
-            'gallery' => array_values(array_unique($gallery)),
-            'challenge' => null,
-            'solution' => null,
-            'result' => null,
-        ];
-
-        return view('pages.portfolio.show', ['project' => $projectData]);
+        return redirect()->to(
+            route('portfolio.index') . '#/project/' . rawurlencode($project->slug)
+        );
     }
 }
