@@ -81,6 +81,30 @@ return new class extends Migration {
             ['slug'=>'business-email-verification-workflow','title'=>'ماژول مدیریت ایمیل سازمانی و تأیید هویت','title_en'=>'Business Email & Verification Workflow','badge'=>'مدیریت ایمیل سازمانی','badge_en'=>'Business Email Workflow','summary'=>'گردش‌کار راه‌اندازی صندوق ایمیل، نگهداری تنظیمات اتصال و دریافت کد تأیید در پنل مدیریت؛ قابل اتصال به فرایندهای احراز مالکیت.','summary_en'=>'A workflow for mailbox setup, connection settings and verification-code handling inside an admin workspace.','body'=>'این ماژول برای ساده‌سازی تنظیمات ایمیل سازمانی و فرایندهای تأیید طراحی شده است. جزئیات اتصال و سطح دسترسی باید مطابق سرویس‌دهنده ایمیل و سیاست امنیتی هر استقرار تنظیم شود.','body_en'=>'This module simplifies business mailbox configuration and verification workflows. Connection details and access controls must be configured for each email provider and deployment security policy.','challenge'=>'فرایند تنظیم ایمیل و دریافت کد تأیید برای مدیران غیرتخصصی پیچیده و پراکنده است.','challenge_en'=>'Mailbox setup and verification-code handling can be confusing and fragmented for non-technical administrators.','solution'=>'تجمیع مراحل تنظیم صندوق، ذخیره تنظیمات اتصال و دریافت کد در یک مسیر مدیریتی روشن.','solution_en'=>'Bring mailbox setup, connection configuration and code handling into a clear administrative workflow.','result'=>'یک ماژول قابل اتصال به پنل‌های سازمانی؛ سازگاری نهایی به سرویس ایمیل و مجوزهای میزبان بستگی دارد.','result_en'=>'An integration-ready module for business admin panels; final compatibility depends on the mail provider and hosting permissions.','features'=>"فرم تنظیم صندوق ایمیل\nمدیریت تنظیمات اتصال\nفرایند دریافت کد تأیید\nراهنمای گام‌به‌گام مدیر\nقابلیت اتصال به گردش‌کار سازمانی",'features_en'=>"Mailbox configuration form\nConnection settings management\nVerification-code workflow\nStep-by-step admin guidance\nIntegration with business workflows",'tech'=>'Laravel, PHP, SMTP, IMAP','category'=>'سامانه‌های مدیریتی','sort'=>5,'status'=>'dev'],
         ];
 
+        $cases[] = [
+            'slug'=>'catalog-quality-assistant-concept',
+            'title'=>'دستیار تحلیل کیفیت کاتالوگ',
+            'title_en'=>'Catalog Quality Assistant',
+            'badge'=>'کانسپت محصول',
+            'badge_en'=>'Product Concept',
+            'summary'=>'ایده یک ابزار مستقل برای بررسی کیفیت داده‌های کاتالوگ فروشگاهی، شناسایی نواقص اطلاعات محصول و پیشنهاد مسیر اصلاح.',
+            'summary_en'=>'A product concept for auditing ecommerce catalog data, identifying incomplete product information and suggesting practical fixes.',
+            'body'=>'این ایده به‌عنوان یک ابزار مستقل برای فروشگاه‌هایی تعریف شده که تعداد زیادی محصول و دسته‌بندی دارند. هدف نسخه اولیه، شناسایی داده‌های ناقص و ناسازگار و کمک به استانداردسازی کاتالوگ است. این مورد در مرحله تعریف محصول و MVP است و به‌عنوان نرم‌افزار آماده یا مستقرشده معرفی نمی‌شود.',
+            'body_en'=>'This concept targets stores managing large product catalogs and category structures. The proposed MVP focuses on detecting incomplete or inconsistent product data and helping standardize catalog quality. It is in product-definition and MVP discovery, not presented as a shipped or deployed application.',
+            'challenge'=>'با افزایش تعداد محصولات، نقص در عنوان، ویژگی‌ها، دسته‌بندی و داده‌های کلیدی می‌تواند مدیریت و جست‌وجوی کاتالوگ را دشوار کند.',
+            'challenge_en'=>'As catalogs grow, missing titles, attributes, categories and key product data can make management and discovery harder.',
+            'solution'=>'تعریف یک ابزار ممیزی کاتالوگ با قواعد قابل تنظیم، گزارش نواقص و پیشنهادهای اصلاحی؛ جزئیات نهایی پس از اعتبارسنجی MVP مشخص می‌شود.',
+            'solution_en'=>'Define a catalog-auditing tool with configurable rules, issue reports and suggested corrections; final scope follows MVP validation.',
+            'result'=>'در مرحله ایده‌پردازی و اعتبارسنجی نیاز بازار؛ هنوز محصول آماده فروش نیست.',
+            'result_en'=>'At concept and market-validation stage; not yet a product available for purchase.',
+            'features'=>"بررسی کامل‌بودن اطلاعات محصول (پیشنهادی)\nشناسایی داده‌های ناسازگار (پیشنهادی)\nقواعد کیفیت قابل تنظیم (پیشنهادی)\nگزارش وضعیت کاتالوگ (پیشنهادی)\nپیشنهاد اصلاح داده‌ها (پیشنهادی)",
+            'features_en'=>"Product completeness checks (proposed)\nInconsistent data detection (proposed)\nConfigurable quality rules (proposed)\nCatalog health reporting (proposed)\nData improvement suggestions (proposed)",
+            'tech'=>'Product discovery, Data modeling, Laravel (proposed)',
+            'category'=>'ابزارهای تخصصی',
+            'sort'=>6,
+            'status'=>'concept',
+        ];
+
         foreach ($cases as $case) {
             $category = $case['category'];
             unset($case['category']);
