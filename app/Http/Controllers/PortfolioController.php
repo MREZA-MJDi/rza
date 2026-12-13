@@ -76,17 +76,36 @@ class PortfolioController extends Controller
             'demo' => $project->demo_url,
             'source' => $project->source_url,
             'featured' => (bool) $project->is_featured,
-            'features' => [],
-            'challenge' => null,
-            'solution' => null,
-            'result' => null,
+            'status' => $project->status,
+            'features' => [
+                'fa' => array_values(array_filter(preg_split('/\\R/u', (string) $project->features))),
+                'en' => array_values(array_filter(preg_split('/\\R/u', (string) ($project->features_en ?: 'English feature details are being prepared.')))),
+            ],
+            'challenge' => ['fa' => $project->challenge, 'en' => $project->challenge_en ?: 'The English challenge description is being prepared.'],
+            'solution' => ['fa' => $project->solution, 'en' => $project->solution_en ?: 'The English solution description is being prepared.'],
+            'result' => ['fa' => $project->result, 'en' => $project->result_en ?: 'The English outcome description is being prepared.'],
         ])->values();
+
+        $pageRows = \\App\\Models\\PortfolioPageContent::where('is_published', true)->get();
+        $portfolioPages = [];
+        foreach ($pageRows as $page) {
+            $portfolioPages[$page->page_key][$page->locale] = [
+                'eyebrow' => $page->eyebrow,
+                'title' => $page->title,
+                'summary' => $page->summary,
+                'body' => $page->body,
+                'sections' => json_decode($page->sections ?: '{}', true) ?: [],
+                'seo_title' => $page->seo_title,
+                'seo_description' => $page->seo_description,
+            ];
+        }
 
         return view('pages.portfolio.index', [
             'payload' => $payload,
             'portfolioProjects' => $portfolioProjects,
             'portfolioStats' => [],
             'portfolioTestimonials' => [],
+            'portfolioPages' => $portfolioPages,
         ]);
     }
 
