@@ -2,7 +2,7 @@
 
 @section('room', 'library')
 @php
-    $portfolioLocale = request('lang') === 'en' ? 'en' : 'fa';
+    $portfolioLocale = in_array(app()->getLocale(), ['fa', 'en'], true) ? app()->getLocale() : 'fa';
     $portfolioSeo = data_get($portfolioPages, 'portfolio.' . $portfolioLocale, []);
 @endphp
 @section('title', $portfolioSeo['seo_title'] ?? 'نمونه‌کارها | استودیو دیجیتال RZA')
