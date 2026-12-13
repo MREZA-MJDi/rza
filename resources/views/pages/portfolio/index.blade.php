@@ -1,133 +1,63 @@
-@extends('layouts.rza')
+@extends('layouts.base')
 
-@section('title', ($S['works_title'] ?? 'The Project Archive') . ' — RZA Digital Studio')
-@section('description', $S['hero_text'] ?? 'Selected digital products and experiences by RZA Digital Studio.')
+@section('room', 'library')
+@section('title', 'نمونه‌کارها | استودیو دیجیتال RZA')
+@section('description', 'مجموعه‌ای از پروژه‌های طراحی و توسعه‌شده توسط استودیو دیجیتال RZA.')
 
-@php
-    $projectCount = count($projects);
-    $featured = $projects->firstWhere('featured', true) ?? $projects->first();
-    $showTech = (bool) (int) ($S['show_tech'] ?? 1) && $technologies->isNotEmpty();
-    $showProcess = (bool) (int) ($S['show_process'] ?? 1) && $steps->isNotEmpty();
-    $showContact = (bool) (int) ($S['show_cta'] ?? 1);
-@endphp
+@push('head')
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('rza-portfolio/assets/css/style.css') }}?v=1">
+@endpush
 
-@section('content')
-<main class="rza-main-layout rza-portfolio-layout rza-casebook-page">
-    <x-rza.sidebar :categories="$categories" :project-count="$projectCount" />
-
-    <div class="rza-main-content">
-        <nav class="rza-case-tabs" aria-label="Portfolio sections">
-            <a class="is-active" href="#case-overview"><span>✥</span>Overview</a>
-            <a href="#case-gallery"><span>▧</span>Gallery</a>
-            <a href="#case-technologies"><span>⌘</span>Technologies</a>
-            <a href="#case-results"><span>▥</span>Results</a>
-            <a href="#case-links"><span>↗</span>Links</a>
-        </nav>
-
-        <section class="rza-portfolio-masthead" id="case-overview">
-            <div class="rza-masthead-mark">R<span>Z</span>A</div>
-            <div>
-                <span>INDEPENDENT DIGITAL WORKSHOP</span>
-                <h1>RZA <b>DIGITAL STUDIO</b></h1>
-                <p>WE BUILD DIGITAL EXPERIENCES</p>
-            </div>
-            <div class="rza-masthead-index">EST. 2026 <i>✦</i> THE ARCHIVE</div>
-        </section>
-
-        @if($featured)
-            <section class="rza-hero-book rza-archive-book" aria-label="Featured project">
-                <article class="rza-book-page rza-book-page-left">
-                    <span class="rza-book-kicker">{{ $S['hero_eyebrow'] ?? 'SELECTED CASE FILE' }} <span>✦</span></span>
-                    <h2>{{ $featured['name'] }}</h2>
-                    <p class="rza-book-manifesto">{{ $featured['type'] }}</p>
-                    <p class="rza-book-copy">{{ $featured['summary'] ?: ($S['hero_text'] ?? 'A considered digital experience, designed and engineered by RZA.') }}</p>
-
-                    <a class="rza-featured-preview" href="{{ route('portfolio.show', $featured['slug']) }}">
-                        @if(!empty($featured['image']))
-                            <img src="{{ $featured['image'] }}" alt="{{ $featured['name'] }} project preview">
-                        @else
-                            <span class="rza-project-image-placeholder">RZA</span>
-                        @endif
-                        <span class="rza-preview-play">↗</span>
-                        <small>OPEN CASE FILE</small>
-                    </a>
-
-                    @if(!empty($featured['technologies']))
-                        <div class="rza-featured-tech">
-                            <b>Technologies used</b>
-                            <div>@foreach(array_slice($featured['technologies'], 0, 5) as $tech)<span>{{ $tech }}</span>@endforeach</div>
-                        </div>
-                    @endif
-                    <span class="rza-page-number">01 / ARCHIVE</span>
-                </article>
-
-                <article class="rza-book-page rza-book-page-right rza-featured-facts">
-                    <div class="rza-book-clip" aria-hidden="true"></div>
-                    <span class="rza-book-kicker">PROJECT DETAILS <span>✦</span></span>
-                    <h2>Case record</h2>
-                    <dl>
-                        <div><dt>◉ &nbsp; Client</dt><dd>{{ $featured['client'] }}</dd></div>
-                        <div><dt>▧ &nbsp; Category</dt><dd>{{ $featured['type'] }}</dd></div>
-                        <div><dt>▦ &nbsp; Year</dt><dd>{{ $featured['year'] }}</dd></div>
-                        @if(!empty($featured['live_url']))
-                            <div><dt>↗ &nbsp; Live demo</dt><dd><a href="{{ $featured['live_url'] }}" target="_blank" rel="noopener noreferrer">View site ↗</a></dd></div>
-                        @endif
-                        @if(!empty($featured['source_url']))
-                            <div><dt>⌘ &nbsp; Source code</dt><dd><a href="{{ $featured['source_url'] }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></dd></div>
-                        @endif
-                    </dl>
-                    <div class="rza-featured-results">
-                        <h3>Project highlights</h3>
-                        <ul>
-                            <li>✓ &nbsp; Thoughtful responsive experience</li>
-                            <li>✓ &nbsp; Maintainable application architecture</li>
-                            <li>✓ &nbsp; Performance-focused implementation</li>
-                            <li>✓ &nbsp; Purpose-built interface and workflows</li>
-                        </ul>
-                    </div>
-                    <a class="rza-paper-link rza-case-open" href="{{ route('portfolio.show', $featured['slug']) }}">Explore full case study <span>↗</span></a>
-                    <span class="rza-page-number">02 / ARCHIVE</span>
-                </article>
-            </section>
-        @else
-            <section class="rza-hero-book rza-archive-book rza-empty-book">
-                <div class="rza-book-page"><span class="rza-book-kicker">THE PROJECT ARCHIVE</span><h2>The next chapter starts here.</h2><p class="rza-book-copy">Published projects will appear in this archive when they are ready to be shared.</p></div>
-                <div class="rza-book-page"><img src="{{ asset('images/rza-casebook/archival_map.webp') }}" alt="" loading="lazy"></div>
-            </section>
-        @endif
-
-        <section class="rza-archive-section" id="case-gallery">
-            <div class="rza-section-heading">
-                <h2><i></i> {{ $S['works_title'] ?? 'The project archive' }}</h2>
-                <span class="rza-archive-count"><b data-project-count>{{ $projectCount }}</b> CASE FILES</span>
-            </div>
-            <div class="rza-portfolio-toolbar">
-                <label class="rza-portfolio-search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search the archive…" data-project-search></label>
-                <span class="rza-archive-note">Browse the collection by discipline</span>
-            </div>
-            <div class="rza-project-grid rza-portfolio-grid">
-                @forelse($projects as $project)
-                    <x-rza.project-card :project="$project" />
-                @empty
-                    <p class="rza-empty-state">No published projects are available yet.</p>
-                @endforelse
-            </div>
-            <div class="rza-empty-state" data-empty-state hidden>No matching projects were found.</div>
-        </section>
-
-        <section class="rza-casebook-lower" id="case-technologies">
-            @if($showTech)
-                <x-rza.technology-panel :technologies="$technologies" :quote="$S['quote'] ?? 'Code. Create. Innovate.'" :title="$S['tech_title'] ?? 'Our technologies'" />
-            @endif
-            @if($showProcess)
-                <x-rza.process-panel :steps="$steps" :title="$S['process_title'] ?? 'Our process'" />
-            @endif
-            @if($showContact)
-                <x-rza.contact-card />
-            @endif
-        </section>
-        <div id="case-results" class="rza-archive-endnote"><span>✦</span> BUILT WITH INTENTION · DELIVERED WITH CARE <span>✦</span></div>
-        <div id="case-links" class="rza-archive-links"><a href="{{ route('home') }}">Studio home ↗</a><a href="{{ route('workshop') }}">Services ↗</a><button type="button" data-open-contact>Start a project ↗</button></div>
-    </div>
-</main>
+@section('body')
+<div class="app" id="main">
+    <aside class="side" id="side" aria-label="Portfolio navigation"></aside>
+    <main class="frame" id="main-content" tabindex="-1">
+        <noscript>
+            <h1>استودیو دیجیتال RZA</h1>
+            <p>برای مشاهده نمونه‌کارها، جاوااسکریپت را فعال کنید.</p>
+        </noscript>
+    </main>
+</div>
 @endsection
+
+@push('scripts')
+<script>
+window.RZA = {
+    base: '',
+    api: { lead: @json(route('request.store')) },
+    lang: 'fa',
+    blogUrl: @json(route('posts.index')),
+    images: { logo: '', more: '' },
+    social: {
+        github: @json($S['social_github'] ?? ''),
+        linkedin: @json($S['social_linkedin'] ?? ''),
+        instagram: @json($S['social_instagram'] ?? ''),
+        youtube: @json($S['social_youtube'] ?? ''),
+        telegram: @json($S['social_telegram'] ?? '')
+    },
+    contact: {
+        telegram: @json($S['contact_telegram'] ?? ''),
+        whatsapp: @json($S['contact_whatsapp'] ?? ''),
+        phone: @json($S['contact_phone'] ?? '')
+    },
+    about: @json($S['about_text'] ?? 'RZA یک استودیوی خلاق با تمرکز بر توسعه وب، طراحی و راهکارهای دیجیتال است.'),
+    services: [
+        {i:'</>',t:{fa:'توسعه وب',en:'Web Development'},d:{fa:'وب‌سایت و وب‌اپلیکیشن مدرن، سریع و مقیاس‌پذیر.',en:'Modern, fast and scalable websites and web apps.'}},
+        {i:'✎',t:{fa:'طراحی UI/UX',en:'UI/UX Design'},d:{fa:'رابط کاربری خلاق و تجربه‌ای که کاربر را نگه می‌دارد.',en:'Creative interfaces and experiences that keep users engaged.'}},
+        {i:'▶',t:{fa:'تولید ویدیو',en:'Video Production'},d:{fa:'ویدیوهای تبلیغاتی و معرفی با کیفیت حرفه‌ای.',en:'Promo and brand videos in professional quality.'}},
+        {i:'▲',t:{fa:'دیجیتال مارکتینگ',en:'Digital Marketing'},d:{fa:'سئو، تبلیغات و رشد کسب‌وکار شما.',en:'SEO, ads and growth for your business.'}}
+    ],
+    stats: [],
+    testimonials: []
+};
+window.RZA_PROJECTS = @json($portfolioProjects);
+window.RZA_STATS = @json($portfolioStats);
+window.RZA_TESTIMONIALS = @json($portfolioTestimonials);
+</script>
+<script src="{{ asset('rza-portfolio/assets/js/i18n.js') }}?v=1"></script>
+<script src="{{ asset('rza-portfolio/assets/js/app.js') }}?v=1"></script>
+@endpush
