@@ -44,7 +44,7 @@ window.RZA = {
         whatsapp: @json($S['contact_whatsapp'] ?? ''),
         phone: @json($S['contact_phone'] ?? '')
     },
-    about: @json($S['about_text'] ?? 'RZA یک استودیوی خلاق با تمرکز بر توسعه وب، طراحی و راهکارهای دیجیتال است.'),
+    about: { fa: @json($S['about_text'] ?? 'RZA یک استودیوی خلاق با تمرکز بر توسعه وب، طراحی و راهکارهای دیجیتال است.'), en: 'RZA Digital Studio creates thoughtful digital products, modern websites and scalable web applications.' },
     services: [
         {i:'</>',t:{fa:'توسعه وب',en:'Web Development'},d:{fa:'وب‌سایت و وب‌اپلیکیشن مدرن، سریع و مقیاس‌پذیر.',en:'Modern, fast and scalable websites and web apps.'}},
         {i:'✎',t:{fa:'طراحی UI/UX',en:'UI/UX Design'},d:{fa:'رابط کاربری خلاق و تجربه‌ای که کاربر را نگه می‌دارد.',en:'Creative interfaces and experiences that keep users engaged.'}},
