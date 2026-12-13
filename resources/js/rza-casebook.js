@@ -62,6 +62,40 @@
         updateProjects();
     });
 
+    // Quick view: the details panel follows the project card the visitor points at or focuses.
+    const detailPanel = $('[data-detail-panel]');
+    if (detailPanel) {
+        const setText = (key, value) => { const el = $(`[data-detail="${key}"]`, detailPanel); if (el && value) el.textContent = value; };
+        const setLink = (key, url) => {
+            const el = $(`[data-detail="${key}"]`, detailPanel);
+            if (!el) return;
+            const real = url && url !== '#';
+            el.href = real ? url : (el.dataset.fallback || el.href);
+            if (real) { el.target = '_blank'; el.rel = 'noopener noreferrer'; }
+        };
+        let current = null;
+        const showDetail = card => {
+            if (!card || card === current || !card.dataset.detail) return;
+            let data;
+            try { data = JSON.parse(card.dataset.detail); } catch (_) { return; }
+            current = card;
+            cards.forEach(item => item.classList.toggle('is-selected', item === card));
+            setText('client', data.client);
+            setText('tech', data.tech);
+            setLink('live', data.live);
+            setLink('source', data.source);
+            const gallery = $('[data-detail="gallery"]', detailPanel);
+            if (gallery && data.gallery && data.gallery.length) {
+                const alt = $('img', gallery) ? $('img', gallery).alt : '';
+                gallery.replaceChildren(...data.gallery.slice(0, 3).map(src => { const img = document.createElement('img'); img.src = src; img.alt = alt; img.loading = 'lazy'; return img; }));
+            }
+        };
+        cards.forEach(card => {
+            card.addEventListener('pointerenter', () => showDetail(card));
+            card.addEventListener('focusin', () => showDetail(card));
+        });
+    }
+
     // Modal helpers
     const openModal = modal => {
         if (!modal) return;
@@ -91,7 +125,7 @@
 
         const submitButton = $('button[type="submit"]', contactForm);
         if (submitButton) submitButton.disabled = true;
-        if (feedback) feedback.textContent = 'Sending your request…';
+        if (feedback) feedback.textContent = contactForm.dataset.msgSending || '';
 
         try {
             const response = await fetch(contactForm.action, {
@@ -108,14 +142,14 @@
             if (!response.ok) {
                 const messages = result.errors
                     ? Object.values(result.errors).flat().join(' ')
-                    : (result.message || 'Your request could not be sent.');
+                    : (result.message || contactForm.dataset.msgFailed || '');
                 throw new Error(messages);
             }
 
-            if (feedback) feedback.textContent = result.message || 'Your request was sent successfully.';
+            if (feedback) feedback.textContent = result.message || contactForm.dataset.msgSent || '';
             contactForm.reset();
         } catch (error) {
-            if (feedback) feedback.textContent = error.message || 'A network error occurred. Please try again.';
+            if (feedback) feedback.textContent = error.message || contactForm.dataset.msgNetwork || '';
         } finally {
             if (submitButton) submitButton.disabled = false;
         }
@@ -142,22 +176,22 @@
         }
     };
     $$('[data-open-video]').forEach(button => button.addEventListener('click', () => {
-        if (videoTitle) videoTitle.textContent = button.dataset.videoTitle || 'Project preview';
+        if (videoTitle) videoTitle.textContent = button.dataset.videoTitle || videoModal.dataset.msgTitle || '';
         if (videoFrame) {
             const url = embedVideoUrl(button.dataset.videoUrl || '');
             if (url && /\.(mp4|webm|ogg)(\?|$)/i.test(url)) {
                 videoFrame.innerHTML = `<video controls playsinline preload="metadata"><source src="${url.replace(/"/g, '&quot;')}"></video>`;
             } else if (url) {
-                videoFrame.innerHTML = `<iframe src="${url.replace(/"/g, '&quot;')}" title="Project video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+                videoFrame.innerHTML = `<iframe src="${url.replace(/"/g, '&quot;')}" title="${(videoModal.dataset.msgFrame || '').replace(/"/g, '&quot;')}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
             } else {
-                videoFrame.innerHTML = '<span>▷</span><p>No video preview is available for this project.</p>';
+                videoFrame.innerHTML = '<span>▷</span><p>' + (videoModal.dataset.msgNone || '') + '</p>';
             }
         }
         openModal(videoModal);
     }));
     $$('[data-close-video]').forEach(button => button.addEventListener('click', () => {
         closeModal(videoModal);
-        if (videoFrame) videoFrame.innerHTML = '<span>▷</span><p>No video preview is available.</p>';
+        if (videoFrame) videoFrame.innerHTML = '<span>▷</span><p>' + (videoModal.dataset.msgIdle || '') + '</p>';
     }));
 
     // Gallery image viewer
@@ -168,11 +202,11 @@
         viewer.className = 'rza-lightbox';
         const closeButton = document.createElement('button');
         closeButton.type = 'button';
-        closeButton.setAttribute('aria-label', 'Close image');
+        closeButton.setAttribute('aria-label', document.body.dataset.i18nLightboxClose || '');
         closeButton.textContent = '×';
         const image = document.createElement('img');
         image.src = source;
-        image.alt = 'Project gallery image';
+        image.alt = document.body.dataset.i18nLightboxAlt || '';
         viewer.append(closeButton, image);
         document.body.appendChild(viewer);
         document.body.classList.add('rza-modal-open');
