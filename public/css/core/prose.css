@@ -1,0 +1,20 @@
+/* PROSE: rendered Markdown (project body, course body, lessons, posts). */
+.prose{line-height:1.95;font-size:1rem}
+.prose>*+*{margin-top:1em}
+.prose h1,.prose h2,.prose h3{margin-top:1.6em;line-height:1.35}
+.prose h2{font-size:1.45rem}
+.prose h3{font-size:1.15rem}
+.prose a{color:var(--ac);text-decoration:underline;text-underline-offset:3px}
+.prose ul{list-style:disc;padding-inline-start:1.4em}
+.prose ol{list-style:decimal;padding-inline-start:1.4em}
+.prose li+li{margin-top:.3em}
+.prose blockquote{margin-inline:0;padding-inline-start:1rem;border-inline-start:3px solid var(--ac2);color:var(--mu)}
+.prose img{border-radius:var(--r-md);margin-block:1em}
+.prose hr{border:0;border-top:1px solid var(--ln);margin-block:2em}
+.prose code{font:.85em var(--f-mono);padding:.1em .4em;border-radius:4px;background:color-mix(in srgb,var(--fg) 12%,transparent);direction:ltr;unicode-bidi:embed}
+.prose pre{
+  margin-block:1.2em;padding:1rem 1.2rem;overflow-x:auto;
+  background:#0b120e;color:#bff5c9;border:1px solid var(--ln);border-radius:var(--r-md);
+  direction:ltr;text-align:left;font:.85rem/1.7 var(--f-mono);
+}
+.prose pre code{padding:0;background:none;color:inherit;font-size:inherit}

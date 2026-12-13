@@ -1,0 +1,63 @@
+/*
+ * THEMES: one palette per room. This is the single place to retune a room.
+ *
+ * Contract (every room defines all of these):
+ *   --bg     page background          --bg-2  deeper shade (footers, wells)
+ *   --fg     body text                --mu    muted text
+ *   --ac     accent / buttons         --ac-ink text on top of --ac
+ *   --ac2    second accent            --pn    panel surface
+ *   --ln     lines + borders          --fh    heading font
+ *
+ * Any element can wear a theme by setting data-room="…" (the Hall uses this
+ * to preview every room). <body data-room> is set by the layout.
+ */
+:root{
+  /* per-room accent swatches, used by nav indicators regardless of current room */
+  --ac-hall:#d4a24e; --ac-workshop:#5fe0ff; --ac-apothecary:#e0a040;
+  --ac-observatory:#ffd86b; --ac-study:#ffe27a; --ac-post:#a3191f; --ac-library:#d4a24e;
+}
+
+:root,[data-room="hall"]{
+  --bg:#120a09; --bg-2:#080403; --fg:#efe3cc; --mu:#a8957a;
+  --ac:#d4a24e; --ac-ink:#1d1311; --ac2:#b3262c;
+  --pn:#1d1311; --ln:#4a3020; --fh:var(--f-serif); --fb:var(--f-sans);
+  color-scheme:dark;
+}
+[data-room="workshop"]{
+  --bg:#0a2540; --bg-2:#071a2e; --fg:#dff3ff; --mu:#7fb2d6;
+  --ac:#5fe0ff; --ac-ink:#06202f; --ac2:#ffd166;
+  --pn:#0d3158; --ln:#2f7fb0; --fh:var(--f-mono); --fb:var(--f-sans);
+  color-scheme:dark;
+}
+[data-room="apothecary"]{
+  --bg:#24150a; --bg-2:#160c05; --fg:#f0dfbf; --mu:#b89a6c;
+  --ac:#e0a040; --ac-ink:#24150a; --ac2:#c4363b;
+  --pn:#33200f; --ln:#6a4524; --fh:var(--f-hand); --fb:var(--f-sans);
+  color-scheme:dark;
+}
+[data-room="observatory"]{
+  --bg:#060a1e; --bg-2:#03050f; --fg:#e4e9ff; --mu:#8e9ad0;
+  --ac:#ffd86b; --ac-ink:#060a1e; --ac2:#7b8cff;
+  --pn:#0e1538; --ln:#2a3680; --fh:var(--f-serif); --fb:var(--f-sans);
+  color-scheme:dark;
+}
+[data-room="study"]{
+  --bg:#1d2a22; --bg-2:#121b16; --fg:#eef0e4; --mu:#a2b3a4;
+  --ac:#ffe27a; --ac-ink:#1d2a22; --ac2:#ff8a5c;
+  --pn:#26362c; --ln:#3e5646; --fh:var(--f-mono); --fb:var(--f-sans);
+  color-scheme:dark;
+}
+[data-room="post"]{ /* the only light room: kraft paper */
+  --bg:#c9a77a; --bg-2:#b8935f; --fg:#2b1d10; --mu:#5a3f22;
+  --ac:#8a1218; --ac-ink:#fbf0d8; --ac2:#1f4d6a;
+  --pn:#ead7b3; --ln:#8a6a3c; --fh:var(--f-hand); --fb:var(--f-sans);
+  color-scheme:light;
+}
+[data-room="library"]{
+  --bg:#0d0908; --bg-2:#070404; --fg:#e8d9bd; --mu:#a8957a;
+  --ac:#d4a24e; --ac-ink:#1a1008; --ac2:#c0272d;
+  --pn:#1a1210; --ln:#4a3020; --fh:var(--f-serif); --fb:var(--f-sans);
+  /* parchment surface used by cards, sheets and case studies */
+  --pa:#d3b88a; --pa-2:#b99a68; --pa-ink:#3a2a1a; --pa-mu:#6b5232;
+  color-scheme:dark;
+}

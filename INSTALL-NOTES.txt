@@ -1,0 +1,17 @@
+RZA CASEBOOK — LARAVEL BLADE FRONTEND ONLY
+
+This package contains Blade views/components, CSS, JS and public image assets.
+No backend code is included.
+
+Quick copy destinations:
+- resources/views/layouts/rza.blade.php -> Laravel resources/views/layouts/
+- resources/views/components/rza/* -> Laravel resources/views/components/rza/
+- resources/views/pages/* -> Laravel resources/views/pages/
+- resources/css/rza-casebook.css -> Laravel resources/css/
+- resources/js/rza-casebook.js -> Laravel resources/js/
+- public/images/rza-casebook/* -> Laravel public/images/rza-casebook/
+
+Add the two CSS/JS files to your existing vite.config.js input list, keeping existing inputs.
+Then run npm run build.
+
+Optional simple view routes are documented in README.md.

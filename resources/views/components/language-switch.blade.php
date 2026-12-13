@@ -1,0 +1,1 @@
+<div class="language-switch" aria-label="Language"><a href="{{ route(request()->route()->getName(), array_merge(request()->route()->parameters(), ['locale'=>'en'])) }}" lang="en">EN</a><a href="{{ route(request()->route()->getName(), array_merge(request()->route()->parameters(), ['locale'=>'fa'])) }}" lang="fa">فارسی</a></div>

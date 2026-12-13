@@ -1,0 +1,37 @@
+/*
+ * STUDY: green chalk-desk with pinned notes. Tricks are yellow stickies, articles are
+ * cream paper. Mono headings. Signature pieces: .nt (note), .desk (a long read).
+ * Filtering by kind: js/rooms/study.js.
+ */
+body[data-room="study"]{
+  --bg-img:radial-gradient(#ffffff08 1px,transparent 1px);
+  --bg-size:18px 18px;
+}
+.chips{margin-bottom:var(--s-2)}
+
+.notes{display:grid;gap:26px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin-top:var(--s-5)}
+.nt{
+  position:relative;padding:1.5rem 1.1rem 1.1rem;border-radius:2px;
+  background:#ffe27a;color:#3a3210;rotate:var(--r,0deg);
+  box-shadow:4px 8px 14px #0006;font-size:.9rem;
+  transition:rotate var(--t-fast),transform var(--t-med) var(--ease);
+}
+.nt::before{ /* pin */
+  content:"";position:absolute;top:-6px;left:50%;width:14px;height:14px;margin-left:-7px;
+  border-radius:50%;background:var(--ac2);box-shadow:0 3px 4px #0006;
+}
+.nt--article{background:#f2ecd6;color:#2e2a17}
+.nt:hover{rotate:0deg;transform:translateY(-3px)}
+.nt em{font:600 .65rem var(--f-sans);font-style:normal;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.nt h2{margin:.25rem 0 .35rem;font:700 1rem/1.4 var(--fh);color:inherit}
+.nt h2 a::after{content:"";position:absolute;inset:0} /* whole note is the link */
+.nt p{line-height:1.6}
+
+.desk{
+  position:relative;max-width:52rem;margin-top:var(--s-3);padding:2.6rem clamp(1.2rem,4vw,2.4rem) 2.2rem;
+  --fg:#2e2a17;--mu:#5b5638;--ac:#7a3a10;--ln:#c9bf93;
+  background:#f2ecd6;color:var(--fg);border-radius:3px;box-shadow:6px 12px 24px #0007;
+}
+.desk .pin{position:absolute;top:-8px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#ff8a5c;box-shadow:0 4px 6px #0006}
+.desk .h1{margin-top:.3rem}
+.desk-cover{width:100%;margin-block:var(--s-4);border-radius:var(--r-sm)}

@@ -1,0 +1,17 @@
+app/Http/Controllers/ProjectController.php
+public/css/cards.css
+public/css/portfolio.css
+public/css/studio.css
+public/img/bronto.png
+public/img/chomp.png
+public/img/luma.png
+public/img/spark.png
+public/js/portfolio.js
+resources/views/components/section-head.blade.php
+resources/views/layouts/app.blade.php
+resources/views/layouts/portfolio.blade.php
+resources/views/partials/cards-demo.blade.php
+resources/views/partials/product-card.blade.php
+resources/views/partials/request-form.blade.php
+resources/views/projects/index.blade.php
+resources/views/projects/show.blade.php

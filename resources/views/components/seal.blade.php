@@ -1,0 +1,1 @@
+<svg {{ $attributes->merge(['class' => 'seal']) }} viewBox="0 0 100 100" aria-hidden="true"><use href="#seal"/></svg>

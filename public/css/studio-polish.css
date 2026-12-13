@@ -1,0 +1,66 @@
+/* Design tokens: change spacing, surfaces and motion here only. */
+:root {
+    --ink: #12140f;          /* page */
+    --surface: #1b1f15;      /* cards */
+    --line: rgba(244, 239, 230, .14);
+    --lime: #c8f526;
+    --space-card: clamp(1.25rem, 2.5vw, 1.75rem);
+    --space-section: clamp(4rem, 9vw, 7rem);
+    --radius: 1rem;
+    --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Flat warm black with one soft glow instead of the dot pattern */
+body {
+    background-color: var(--ink);
+    background-image: radial-gradient(90rem 40rem at 80% -10%, rgba(200, 245, 38, .07), transparent 60%);
+    background-size: auto;
+    background-position: 0 0;
+    background-repeat: no-repeat;
+}
+
+/* Section rhythm */
+main.studio-flow > section + section { margin-top: var(--space-section); }
+
+/* One card system for dark cards */
+.service-card, .work-card, .lab-card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: var(--space-card);
+}
+.service-card, .work-card, .torn-card {
+    transition: transform .25s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease);
+}
+.service-card:hover, .work-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--lime);
+    background: var(--surface);
+}
+/* Form containers stay still while the user types */
+.lab-card:hover { transform: none; border-color: var(--line); background: var(--surface); }
+
+/* Section reveal (class is added by app.js) */
+.reveal-ready { transform: translateY(24px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+
+/* One page-load sequence for the hero */
+#telemetry > :first-child > * { animation: rise .7s var(--ease) both; }
+#telemetry > :first-child > :nth-child(2) { animation-delay: .12s; }
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+
+@media (prefers-reduced-motion: reduce) {
+    #telemetry > :first-child > * { animation: none; }
+    .service-card:hover, .work-card:hover { transform: none; }
+}
+
+/* Block cards: one language for services, work and pulse */
+.kard { --c: #f4efe6; background: var(--c); color: #12140f; border: 3px solid #000; border-radius: 1.5rem; padding: var(--space-card); box-shadow: 6px 6px 0 #c8f526; }
+.kard--limeNeon { --c: #c8f526; box-shadow: 6px 6px 0 #ff5e1a; }
+.kard--orangeBlast { --c: #ff5e1a; }
+.kard--amberTech { --c: #e0a15e; }
+.kard--sageTech { --c: #729671; }
+.kard a, .kard button { color: #12140f; text-decoration: underline; text-underline-offset: 5px; }
+
+/* GSAP owns the entrance motion now */
+.reveal-ready { opacity: 1; transform: none; transition: none; }
+#telemetry > :first-child > * { animation: none; }

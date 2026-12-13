@@ -1,0 +1,56 @@
+/*
+ * HALL: entrance of the house. Dark mahogany, gold + wax red, arched doors.
+ * Heading font: Cinzel. Signature pieces: .door (arched), .strip (previews that
+ * wear other rooms' palettes), .seal.
+ */
+body[data-room="hall"]{
+  --bg-img:
+    radial-gradient(ellipse at 50% -10%,#4a1414aa,transparent 60%),
+    radial-gradient(ellipse at 50% 120%,#000,transparent 60%);
+}
+
+.hall-hero{display:grid;grid-template-columns:1fr auto;gap:var(--s-6);align-items:start}
+.hall-seal{margin-top:var(--s-3)}
+@media (max-width:700px){.hall-hero{grid-template-columns:1fr}.hall-seal{display:none}}
+
+/* ---------- doors ---------- */
+.doors{display:grid;gap:var(--s-4);grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-top:var(--s-7)}
+.door{
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:.35rem;
+  padding:3.6rem 1.1rem 1.4rem;text-align:center;color:var(--fg);
+  border:1px solid var(--ln);
+  border-radius:90px 90px 8px 8px/70px 70px 8px 8px;
+  background:linear-gradient(color-mix(in srgb,var(--pn) 82%,#fff 10%),var(--bg));
+  transition:transform var(--t-med) var(--ease),border-color var(--t-med),box-shadow var(--t-med);
+}
+.door:hover{transform:translateY(-5px);border-color:var(--ac);box-shadow:0 16px 30px -14px var(--ac)}
+.door-ic{position:absolute;top:1.1rem;display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--ln);color:var(--ac);font-size:1.35rem}
+.door b{font:600 1.1rem var(--fh);color:var(--ac)}
+.door p{font-size:.82rem;line-height:1.55;color:var(--mu)}
+
+/* ---------- strips: previews wearing the target room's palette ---------- */
+.strip{
+  margin-top:var(--s-6);padding:var(--s-5);
+  background:linear-gradient(var(--bg),var(--bg-2));color:var(--fg);
+  border:1px solid var(--ln);border-radius:var(--r-lg);
+}
+.strip-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s-4);margin-bottom:var(--s-4)}
+.strip-head .h2{margin:0;font-family:var(--fh)}
+.strip-body{display:grid;gap:var(--s-4);grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+
+.pv{
+  display:grid;gap:.3rem;align-content:start;padding:.8rem;
+  background:var(--pn);border:1px solid var(--ln);border-radius:var(--r-md);
+  transition:border-color var(--t-fast),transform var(--t-med) var(--ease);
+}
+.pv:hover{border-color:var(--ac);transform:translateY(-3px)}
+.pv b{font:600 1rem/1.3 var(--fh)}
+.pv small{color:var(--mu);font-size:.75rem}
+.pv-art{aspect-ratio:16/10;border-radius:4px;border:1px solid var(--ln)}
+.pv--bottle,.pv--planet{justify-items:center;text-align:center}
+.pv--bottle .bottle{width:58px;height:83px}
+.pv--planet .planet{width:64px;height:64px;margin-block:.9rem}
+.pv--note{background:#ffe27a;border-color:#ffe27a;color:#3a3210;gap:.15rem;box-shadow:3px 6px 12px #0006}
+.pv--note small{color:#6b5a14;text-transform:uppercase;letter-spacing:.12em;font-weight:600}
+.pv--note span{font-size:.82rem;line-height:1.5}
+.strip .empty{grid-column:1/-1}

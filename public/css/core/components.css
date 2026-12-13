@@ -1,0 +1,77 @@
+/*
+ * COMPONENTS: theme-aware building blocks. They read tokens only, so the same
+ * markup looks right in every room. Room files may extend, never redefine.
+ */
+
+/* icons (sprite in partials/icons.blade.php) */
+.ic{width:1.1em;height:1.1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- typography blocks ---------- */
+.kicker{font:600 .7rem/1 var(--f-sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ac)}
+.h1{font-size:var(--fs-hero);font-weight:700;margin-block:.4rem .7rem}
+.h2{font-size:var(--fs-xl);font-weight:600;margin-bottom:.4rem}
+.lead{max-width:40rem;color:var(--mu);font-size:1.05rem}
+.muted{color:var(--mu)}
+.small{font-size:var(--fs-sm)}
+.room-head{margin-bottom:var(--s-6)}
+.back{display:inline-flex;align-items:center;gap:.45rem;margin-bottom:var(--s-4);color:var(--mu);font-size:var(--fs-sm);transition:color var(--t-fast)}
+.back:hover{color:var(--ac)}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+  padding:.55rem 1.15rem;border:1px solid var(--ac);border-radius:var(--r-sm);
+  background:var(--ac);color:var(--ac-ink);
+  font:600 .9rem/1.2 var(--fb);text-align:center;
+  transition:filter var(--t-fast),transform var(--t-fast),background var(--t-fast);
+}
+.btn:hover{filter:brightness(1.12)}
+.btn:active{transform:translateY(1px)}
+.btn--ghost{background:transparent;color:var(--ac)}
+.btn--ghost:hover{background:color-mix(in srgb,var(--ac) 14%,transparent);filter:none}
+.btn--sm{padding:.3rem .85rem;font-size:.8rem}
+.btn--block{display:flex;width:100%}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.btn-row{display:flex;flex-wrap:wrap;gap:var(--s-3);align-items:center}
+.link-arrow{color:var(--ac);font-weight:600;font-size:var(--fs-sm)}
+.link-arrow:hover{text-decoration:underline;text-underline-offset:3px}
+[dir="rtl"] .flip-rtl{transform:scaleX(-1)}
+
+/* ---------- surfaces ---------- */
+.panel{background:var(--pn);border:1px solid var(--ln);border-radius:var(--r-md);padding:var(--s-5)}
+.grid{display:grid;gap:var(--s-4);grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+
+/* ---------- chips / badges ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.chip{
+  border:1px solid var(--ln);border-radius:var(--r-pill);background:none;
+  padding:.2rem .9rem;font:500 .78rem/1.6 var(--fb);color:var(--fg);
+  transition:background var(--t-fast),border-color var(--t-fast);
+}
+button.chip:hover,a.chip:hover{border-color:var(--ac)}
+.chip[aria-pressed="true"],.chip[aria-current]{background:var(--ac);border-color:var(--ac);color:var(--ac-ink)}
+.badge{display:inline-block;border:1px solid var(--ln);border-radius:var(--r-pill);padding:.05rem .65rem;font-size:.7rem;font-weight:600;letter-spacing:.04em;color:var(--mu)}
+.badge--ac{border-color:var(--ac);color:var(--ac)}
+
+/* ---------- flash messages ---------- */
+.flash{margin-bottom:var(--s-5);padding:.8rem 1.1rem;border-radius:var(--r-md);border:1px solid var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--bg));font-weight:500}
+.flash--error{border-color:var(--ac2);background:color-mix(in srgb,var(--ac2) 14%,var(--bg))}
+.flash p+p{margin-top:.2rem}
+
+/* ---------- empty state ---------- */
+.empty{padding:var(--s-6);text-align:center;color:var(--mu);border:1px dashed var(--ln);border-radius:var(--r-md)}
+
+/* ---------- pagination ---------- */
+.pager{display:flex;flex-wrap:wrap;gap:var(--s-2);justify-content:center;margin-top:var(--s-6)}
+.pager a,.pager span{min-width:2.2rem;height:2.2rem;display:inline-grid;place-items:center;padding-inline:.6rem;border:1px solid var(--ln);border-radius:var(--r-sm);font-size:var(--fs-sm)}
+.pager a:hover{border-color:var(--ac);color:var(--ac)}
+.pager [aria-current]{background:var(--ac);color:var(--ac-ink);border-color:var(--ac);font-weight:700}
+.pager [aria-disabled]{opacity:.4}
+
+/* ---------- price ---------- */
+.price{font:700 1.2rem/1 var(--fh);color:var(--ac)}
+.price small{font-size:.7rem;font-weight:500;margin-inline-start:.25rem;color:var(--mu)}
+.price s{display:block;font:400 .72rem var(--fb);color:var(--mu)}
+
+/* ---------- text direction helper for DB content (Persian or English) ---------- */
+[dir="auto"]{unicode-bidi:plaintext}

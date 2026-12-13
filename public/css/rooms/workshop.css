@@ -1,0 +1,48 @@
+/*
+ * WORKSHOP: engineering blueprint. Navy paper with a 28px drawing grid, cyan ink,
+ * monospaced headings. Signature pieces: .fig (figure box), .dim (dimension line),
+ * .steps (process chips), .titleblock (drawing corner).
+ */
+body[data-room="workshop"]{
+  --bg-img:
+    linear-gradient(#ffffff12 1px,transparent 1px),
+    linear-gradient(90deg,#ffffff12 1px,transparent 1px);
+  --bg-size:28px 28px;
+}
+
+.fig{
+  position:relative;padding:1.7rem 1.15rem 1.2rem;
+  border:1px dashed var(--ln);border-radius:2px;background:var(--pn);
+  transition:border-color var(--t-fast),transform var(--t-med) var(--ease);
+}
+.fig:hover{border-color:var(--ac);transform:translateY(-3px)}
+.fig::before{
+  content:attr(data-f);position:absolute;top:-1px;inset-inline-start:-1px;
+  background:var(--ac);color:var(--ac-ink);font:700 .65rem var(--fh);padding:.15rem .55rem;
+}
+.fig::after{ /* registration mark */
+  content:"";position:absolute;inset-inline-end:.7rem;top:.7rem;width:14px;height:14px;
+  border:1px solid var(--ac);border-radius:50%;
+  box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4px var(--ac);
+}
+.fig-ic{width:1.7rem;height:1.7rem;margin-bottom:.5rem;color:var(--ac)}
+.fig .h2{font-size:1.05rem}
+.fig p{font-size:.88rem}
+.fig ul{margin-top:.8rem;font:.75rem/1.9 var(--fh);color:var(--mu)}
+.fig li::before{content:"+ ";color:var(--ac2)}
+
+.dim{display:flex;align-items:center;gap:.5rem;margin-top:var(--s-7);font:.7rem var(--fh);letter-spacing:.2em;color:var(--ac2)}
+.dim::before,.dim::after{content:"";flex:1;border-top:1px dashed var(--ac2)}
+
+.steps{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.steps li{border:1px solid var(--ac);padding:.25rem .95rem;font:.78rem var(--fh)}
+.steps b{color:var(--ac);margin-inline-end:.35rem}
+
+.titleblock{
+  display:flex;margin:var(--s-7) 0 0;margin-inline-start:auto;width:max-content;max-width:100%;
+  border:1px solid var(--ln);background:color-mix(in srgb,var(--bg) 70%,transparent);
+}
+.titleblock div{padding:.35rem .9rem}
+.titleblock div+div{border-inline-start:1px solid var(--ln)}
+.titleblock dt{font:.55rem var(--fh);letter-spacing:.2em;color:var(--mu)}
+.titleblock dd{margin:0;font:.8rem var(--fh);color:var(--ac)}

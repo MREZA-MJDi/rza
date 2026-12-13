@@ -1,0 +1,70 @@
+/*
+ * OBSERVATORY: deep-night sky. Courses are planets, lessons are stars joined into
+ * a constellation. Signature pieces: .world (planet card), .sky (constellation SVG).
+ * Progress ("lit stars") lives in the browser: js/rooms/observatory.js.
+ */
+body[data-room="observatory"]{
+  --bg-img:
+    radial-gradient(1.5px 1.5px at 12% 20%,#fff,#0000),
+    radial-gradient(1px 1px at 33% 70%,#fffc,#0000),
+    radial-gradient(1.5px 1.5px at 58% 35%,#fff,#0000),
+    radial-gradient(1px 1px at 76% 82%,#fffc,#0000),
+    radial-gradient(1.5px 1.5px at 90% 15%,#fff,#0000),
+    radial-gradient(1px 1px at 45% 8%,#fffc,#0000),
+    radial-gradient(ellipse at 80% 0,#2a2a8a66,transparent 55%);
+  --bg-size:340px 340px,260px 260px,420px 420px,300px 300px,380px 380px,240px 240px,100% 100%;
+}
+
+/* ---------- index ---------- */
+.worlds{display:grid;gap:var(--s-5);grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.world{
+  display:grid;justify-items:center;align-content:start;gap:.5rem;padding:1.6rem 1.2rem;text-align:center;
+  border:1px solid var(--ln);border-radius:var(--r-lg);
+  background:color-mix(in srgb,var(--pn) 78%,transparent);
+  transition:border-color var(--t-fast),transform var(--t-med) var(--ease);
+}
+.world:hover{border-color:var(--ac);transform:translateY(-4px)}
+.world:hover .planet{transform:scale(1.12)}
+.world .planet{width:96px;height:96px;margin-block:1.1rem}
+.world h2{font:600 1.1rem/1.35 var(--fh)}
+.world p{color:var(--mu);font-size:.85rem}
+
+/* ---------- course ---------- */
+.course-head{display:flex;gap:var(--s-6);align-items:center;margin:var(--s-3) 0 var(--s-6)}
+.course-head .planet{width:104px;height:104px;margin-inline:1.4rem}
+.course-head .h1{font-size:var(--fs-2xl);margin-block:.5rem .3rem}
+.gate{display:flex;flex-wrap:wrap;gap:var(--s-4);align-items:center;justify-content:space-between;margin-block:var(--s-5)}
+.gate p{display:flex;gap:.5rem;align-items:center}
+
+.sky-panel{margin-block:var(--s-6)}
+.sky{width:100%;height:auto;margin-top:.4rem}
+.sky text{fill:var(--fg);font:12px var(--fb)}
+.sky polyline{fill:none;stroke:var(--ac2);stroke-width:1.2;stroke-dasharray:4 5;opacity:.7}
+.sky .star{cursor:pointer}
+.sky .star circle{fill:#334;stroke:var(--ac);stroke-width:2;transition:fill var(--t-med),r var(--t-fast)}
+.sky .star:hover circle,.sky .star:focus-visible circle{r:13}
+.sky .star.on circle{fill:var(--ac);filter:drop-shadow(0 0 8px var(--ac))}
+.sky .star.is-locked circle{stroke:var(--mu);stroke-dasharray:3 3}
+.sky .star.is-locked text{fill:var(--mu)}
+
+.lessons{display:grid;gap:.35rem;margin-top:var(--s-4)}
+.lessons a{
+  display:flex;justify-content:space-between;align-items:center;gap:var(--s-4);
+  padding:.65rem 1rem;border:1px solid var(--ln);border-radius:var(--r-md);
+  background:color-mix(in srgb,var(--pn) 70%,transparent);
+  transition:border-color var(--t-fast);
+}
+.lessons a:hover{border-color:var(--ac)}
+.lessons a.on b{color:var(--ac)}
+.lessons a.on::after{content:"★";color:var(--ac)}
+.lessons small{display:inline-flex;gap:.3rem;align-items:center;color:var(--mu)}
+
+/* ---------- lesson ---------- */
+.lesson{max-width:50rem}
+.video{aspect-ratio:16/9;margin-block:var(--s-5);overflow:hidden;border-radius:var(--r-md);border:1px solid var(--ln);background:#000}
+.video iframe,.video video{width:100%;height:100%;border:0}
+.light-star{margin-top:var(--s-6)}
+.light-star[aria-pressed="true"]{background:var(--ac);color:var(--ac-ink)}
+.lesson-nav{display:flex;justify-content:space-between;gap:var(--s-4);margin-top:var(--s-6);padding-top:var(--s-4);border-top:1px solid var(--ln)}
+.lesson-nav a{display:inline-flex;gap:.5rem;align-items:center;color:var(--ac);font-weight:600}
+.lesson-nav a:hover{text-decoration:underline}
