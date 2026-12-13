@@ -55,3 +55,12 @@ a.pc:hover{transform:translateY(-3px)}
 @media(max-width:900px){.app{grid-template-columns:1fr}.side{position:static;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:14px 16px}.nav{display:flex;overflow-x:auto;order:3;width:100%}.tag,.qt,.so{display:none}.logo b{font-size:34px}.frame{padding:24px 18px}.ct{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.app{padding:10px}.grid,.qs,.dt,.cs{grid-template-columns:1fr}.frame{padding:20px 14px}.cs>div+div{border-inline-start:0;border-top:1px solid #6a4f3077}.th{grid-template-columns:repeat(2,1fr)}.hd{align-items:flex-start}.fl{width:100%}.pill{padding:7px 10px}.stats{gap:10px;padding:14px}.stats b{font-size:29px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
+html[dir="ltr"] body{font-family:var(--sans);direction:ltr}
+html[dir="ltr"] .nav a{flex-direction:row}
+html[dir="ltr"] .back{flex-direction:row}
+html[dir="ltr"] .ft li{padding-inline:28px 0}
+.project-body{margin-top:16px;padding-top:14px;border-top:1px solid var(--edge);white-space:normal}
+html[dir="ltr"] .project-body{line-height:1.85}
+html[dir="rtl"] .project-body{line-height:2}
