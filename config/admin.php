@@ -51,7 +51,7 @@ return [
             ],
         ],
         'portfolio_pages' => [
-            'model' => \\App\\Models\\PortfolioPageContent::class, 'label' => 'محتوای صفحات پورتفولیو', 'icon' => '🌐',
+            'model' => \App\Models\PortfolioPageContent::class, 'label' => 'محتوای صفحات پورتفولیو', 'icon' => '🌐',
             'columns' => ['page_key' => 'صفحه', 'locale' => 'زبان', 'title' => 'عنوان', 'is_published' => 'منتشرشده'],
             'fields' => [
                 ['name' => 'page_key', 'label' => 'شناسه صفحه (portfolio/services/about/contact)', 'type' => 'text', 'rules' => 'required|max:40'],
