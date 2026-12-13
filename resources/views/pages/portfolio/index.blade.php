@@ -6,6 +6,10 @@
 
 @push('head')
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="alternate" hreflang="fa" href="{{ route('portfolio.index') }}?lang=fa">
+    <link rel="alternate" hreflang="en" href="{{ route('portfolio.index') }}?lang=en">
+    <link rel="alternate" hreflang="x-default" href="{{ route('portfolio.index') }}?lang=fa">
+    <script>const portfolioLocale=new URLSearchParams(location.search).get('lang');if(portfolioLocale==='fa'||portfolioLocale==='en'){document.documentElement.lang=portfolioLocale;document.documentElement.dir=portfolioLocale==='fa'?'rtl':'ltr';}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
