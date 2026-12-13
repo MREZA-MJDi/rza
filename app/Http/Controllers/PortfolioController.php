@@ -65,11 +65,11 @@ class PortfolioController extends Controller
 
         $portfolioProjects = $projects->map(fn (Project $project) => [
             'id' => $project->slug,
-            'title' => ['fa' => $project->title, 'en' => $project->title_en ?: null],
-            'badge' => ['fa' => $project->badge ?: ($project->category?->name ?? 'پروژه'), 'en' => $project->badge_en ?: ($project->category?->name_en ?: null)],
-            'description' => ['fa' => (string) $project->summary, 'en' => $project->summary_en ?: null],
-            'body' => ['fa' => (string) $project->body, 'en' => $project->body_en ?: null],
-            'category' => ['fa' => $project->category?->name ?? 'سایر', 'en' => $project->category?->name_en ?: null],
+            'title' => ['fa' => $project->title, 'en' => $project->title_en ?: 'Project translation pending'],
+            'badge' => ['fa' => $project->badge ?: ($project->category?->name ?? 'پروژه'), 'en' => $project->badge_en ?: 'Project'],
+            'description' => ['fa' => (string) $project->summary, 'en' => $project->summary_en ?: 'The English project summary is being prepared.'],
+            'body' => ['fa' => (string) $project->body, 'en' => $project->body_en ?: 'The English project description is being prepared.'],
+            'category' => ['fa' => $project->category?->name ?? 'سایر', 'en' => $project->category?->name_en ?: 'Other'],
             'tech' => $project->techList(),
             'image' => $project->coverUrl(),
             'gallery' => $project->images->map->url()->values()->all(),
