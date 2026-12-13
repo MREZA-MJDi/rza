@@ -4,7 +4,7 @@
 @php $fa = app()->isLocale('fa'); @endphp
 @section('title', $fa ? 'حساب کاربری' : 'My account')
 @push('head')
-    <link rel="stylesheet" href="{{ asset('rza-portfolio/assets/css/style.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('rza-portfolio/assets/css/style.css') }}?v=5">
     <meta name="robots" content="noindex,nofollow">
     <style>
         .account-shell{min-height:100vh;display:grid;place-items:center;padding:32px 18px}
