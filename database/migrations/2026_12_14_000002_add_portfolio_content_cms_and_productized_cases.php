@@ -56,6 +56,16 @@ return new class extends Migration {
             );
         }
 
+        // Keep a rollback snapshot before hiding legacy names from the public portfolio.
+        Schema::create('portfolio_legacy_project_visibility', function (Blueprint $table) {
+            $table->unsignedBigInteger('project_id')->primary();
+            $table->boolean('is_published');
+        });
+        DB::table('portfolio_legacy_project_visibility')->insertUsing(
+            ['project_id', 'is_published'],
+            DB::table('projects')->select('id', 'is_published')
+        );
+
         // Hide legacy/demo entries so original client or project names are never exposed publicly.
         DB::table('projects')->update(['is_published' => false]);
 
@@ -125,6 +135,12 @@ return new class extends Migration {
 
     public function down(): void
     {
+        if (Schema::hasTable('portfolio_legacy_project_visibility')) {
+            foreach (DB::table('portfolio_legacy_project_visibility')->get() as $legacy) {
+                DB::table('projects')->where('id', $legacy->project_id)->update(['is_published' => $legacy->is_published]);
+            }
+        }
+        Schema::dropIfExists('portfolio_legacy_project_visibility');
         Schema::dropIfExists('portfolio_page_contents');
         Schema::table('projects', function (Blueprint $table) {
             $table->dropColumn(['challenge','challenge_en','solution','solution_en','result','result_en','features','features_en']);
