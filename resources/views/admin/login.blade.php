@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
     <title>{{ $fa ? 'ورود مدیر' : 'Administrator sign in' }} | {{ config('studio.name') }}</title>
-    <link rel="stylesheet" href="{{ asset('rza-portfolio/assets/css/style.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('rza-portfolio/assets/css/style.css') }}?v=5">
     <style>
         body{display:grid;place-items:center;min-height:100vh;padding:24px}
         .admin-access{width:min(100%,460px);padding:clamp(24px,5vw,40px);border:1px solid var(--edge);border-radius:12px;background:linear-gradient(145deg,#1b140f,#0f0a07);box-shadow:inset 0 0 0 4px #0b0806,0 24px 70px #0009}
