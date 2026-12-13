@@ -26,8 +26,6 @@ class PortfolioController extends Controller
             ? $query->latest('id')
             : $query->orderBy('sort')->orderByDesc('id'))->get();
 
-        // Keep the existing payload contract for the admin-managed House portfolio
-        // and expose a separate view model for the RZA Casebook presentation.
         $payload = [
             'cats' => ProjectCategory::orderBy('sort')->orderBy('id')->pluck('name')->all(),
             'projects' => $projects->map(fn (Project $project) => [
@@ -101,6 +99,7 @@ class PortfolioController extends Controller
             'name' => $project->title,
             'type' => $project->badge ?: ($project->category?->name ?? 'Project'),
             'summary' => (string) $project->summary,
+            'body' => (string) $project->body,
             'image' => $cover,
             'video' => '',
             'live_url' => $project->demo_url,
