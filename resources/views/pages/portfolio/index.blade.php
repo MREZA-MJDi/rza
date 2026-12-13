@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('rza-portfolio/assets/css/style.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('rza-portfolio/assets/css/style.css') }}?v=2">
 @endpush
 
 @section('body')
@@ -58,6 +58,6 @@ window.RZA_PROJECTS = @json($portfolioProjects);
 window.RZA_STATS = @json($portfolioStats);
 window.RZA_TESTIMONIALS = @json($portfolioTestimonials);
 </script>
-<script src="{{ asset('rza-portfolio/assets/js/i18n.js') }}?v=1"></script>
-<script src="{{ asset('rza-portfolio/assets/js/app.js') }}?v=1"></script>
+<script src="{{ asset('rza-portfolio/assets/js/i18n.js') }}?v=2"></script>
+<script src="{{ asset('rza-portfolio/assets/js/app.js') }}?v=2"></script>
 @endpush
