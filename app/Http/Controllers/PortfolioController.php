@@ -100,12 +100,25 @@ class PortfolioController extends Controller
             ];
         }
 
+        $faServices = data_get($portfolioPages, 'services.fa.sections.services', []);
+        $enServices = data_get($portfolioPages, 'services.en.sections.services', []);
+        $portfolioServices = collect($faServices)->values()->map(function ($service, $index) use ($enServices) {
+            $english = $enServices[$index] ?? [];
+
+            return [
+                'i' => $service['icon'] ?? '◈',
+                't' => ['fa' => $service['title'] ?? '', 'en' => $english['title'] ?? 'Service'],
+                'd' => ['fa' => $service['description'] ?? '', 'en' => $english['description'] ?? 'Service details are being prepared.'],
+            ];
+        })->all();
+
         return view('pages.portfolio.index', [
             'payload' => $payload,
             'portfolioProjects' => $portfolioProjects,
             'portfolioStats' => [],
             'portfolioTestimonials' => [],
             'portfolioPages' => $portfolioPages,
+            'portfolioServices' => $portfolioServices,
         ]);
     }
 
