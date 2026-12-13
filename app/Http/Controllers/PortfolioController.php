@@ -63,29 +63,29 @@ class PortfolioController extends Controller
                 'count' => $category->projects_count,
             ]);
 
-        $casebookProjects = $projects->map(fn (Project $project) => [
-            'slug' => $project->slug,
-            'name' => $project->title,
-            'type' => $project->badge ?: ($project->category?->name ?? 'Project'),
-            'category' => Str::slug($project->category?->name ?? 'other'),
-            'summary' => (string) $project->summary,
+        $portfolioProjects = $projects->map(fn (Project $project) => [
+            'id' => $project->slug,
+            'title' => $project->title,
+            'badge' => $project->badge ?: ($project->category?->name ?? 'Project'),
+            'description' => (string) $project->summary,
+            'category' => $project->category?->name ?? 'Other',
+            'tech' => $project->techList(),
             'image' => $project->coverUrl(),
-            'video' => '',
-            'featured' => (bool) $project->is_featured,
-            'client' => $project->client ?: 'Private client',
-            'year' => optional($project->created_at)->format('Y') ?: date('Y'),
-            'live_url' => $project->demo_url,
-            'source_url' => $project->source_url,
-            'technologies' => $project->techList(),
             'gallery' => $project->images->map->url()->values()->all(),
+            'demo' => $project->demo_url,
+            'source' => $project->source_url,
+            'featured' => (bool) $project->is_featured,
+            'features' => [],
+            'challenge' => null,
+            'solution' => null,
+            'result' => null,
         ])->values();
 
         return view('pages.portfolio.index', [
             'payload' => $payload,
-            'projects' => $casebookProjects,
-            'categories' => $categories,
-            'technologies' => Technology::active()->get(),
-            'steps' => ProcessStep::orderBy('sort')->orderBy('id')->get(),
+            'portfolioProjects' => $portfolioProjects,
+            'portfolioStats' => [],
+            'portfolioTestimonials' => [],
         ]);
     }
 
