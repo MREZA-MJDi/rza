@@ -20,7 +20,12 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        // تنظیمات صفحه‌ی نمونه‌کار برای لیاوت و ویوهای آن
-        View::composer(['layouts.portfolio', 'portfolio.*'], fn ($v) => $v->with('S', Setting::map()));
+        // Shared portfolio settings for both the legacy and RZA Casebook layouts.
+        View::composer([
+            'layouts.portfolio',
+            'portfolio.*',
+            'layouts.rza',
+            'pages.portfolio.*',
+        ], fn ($view) => $view->with('S', Setting::map()));
     }
 }
