@@ -12,5 +12,5 @@ const FA={
 "What we do best":"آنچه بهتر از همه انجام می‌دهیم","About RZA Digital Studio":"درباره استودیو دیجیتال RZA","About RZA":"درباره RZA","Project details are being prepared in English.":"ترجمه انگلیسی جزئیات این پروژه هنوز تکمیل نشده است.",
 "Translation pending":"ترجمه در حال آماده‌سازی","Web App":"وب‌اپلیکیشن","Website":"وب‌سایت","Mobile App":"اپلیکیشن موبایل",
 "Name":"نام","Category":"دسته‌بندی","Client":"کارفرما","Year":"سال","Status":"وضعیت","Get in touch":"ارتباط با ما",
-"Free consultation":"مشاوره رایگان","Send message":"ارسال پیام","Your message":"پیام شما","Message":"پیام","Email":"ایمیل","Phone":"تلفن"
+"Free consultation":"مشاوره رایگان","Send message":"ارسال پیام","Your message":"پیام شما","Message":"پیام","Email":"ایمیل","Phone":"تلفن","Main navigation":"ناوبری اصلی","A curated selection of digital products and web experiences by RZA Digital Studio.":"مجموعه‌ای منتخب از محصولات دیجیتال و تجربه‌های وب طراحی‌شده توسط استودیو RZA."
 };
