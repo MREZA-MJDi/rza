@@ -50,6 +50,7 @@ class AccountController extends Controller
             'email.unique' => 'این ایمیل قبلاً ثبت شده است.',
             'password.required' => 'وارد کردن رمز عبور الزامی است.',
             'password.confirmed' => 'تکرار رمز عبور مطابقت ندارد.',
+            'password.min' => 'رمز عبور باید حداقل ۸ نویسه باشد.',
         ] : [];
 
         $data = $request->validate([
