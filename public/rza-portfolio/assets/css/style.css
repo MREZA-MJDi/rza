@@ -90,3 +90,9 @@ html[dir="ltr"] .stage{letter-spacing:0}
 .account-nav a:hover{border-color:var(--gold);background-color:#ffffff0a}
 @media(max-width:900px){.account-nav{display:flex;order:4;margin:0 0 0 auto}.account-nav a{white-space:nowrap;min-height:34px;padding:6px 10px}.side{gap:12px}.lg{margin-inline-start:auto}}
 @media(max-width:520px){.account-nav{width:100%;order:4;margin:0}.account-nav a{flex:1}.lg{margin-inline-start:0}}
+
+
+/* Keep the expanded navigation usable on shorter screens. */
+.side{max-height:calc(100vh - 48px);overflow-y:auto;scrollbar-width:none}
+.side::-webkit-scrollbar{display:none}
+@media(max-width:900px){.side{max-height:none;overflow:visible}}
