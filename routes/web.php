@@ -25,6 +25,18 @@ Route::get('/lang/{locale}', function (string $locale) {
     return redirect()->back(fallback: route('home'));
 })->where('locale', 'en|fa')->name('lang.switch');
 
+// Customer account (separate from the administrator area).
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [\\App\\Http\\Controllers\\AccountController::class, 'loginForm'])->name('login');
+    Route::post('/login', [\\App\\Http\\Controllers\\AccountController::class, 'login'])->middleware('throttle:6,1')->name('login.store');
+    Route::get('/register', [\\App\\Http\\Controllers\\AccountController::class, 'registerForm'])->name('register');
+    Route::post('/register', [\\App\\Http\\Controllers\\AccountController::class, 'register'])->middleware('throttle:5,1')->name('register.store');
+});
+Route::middleware('auth')->group(function () {
+    Route::get('/account', [\\App\\Http\\Controllers\\AccountController::class, 'show'])->name('account');
+    Route::post('/logout', [\\App\\Http\\Controllers\\AccountController::class, 'logout'])->name('logout');
+});
+
 /* ---------- سایت عمومی ---------- */
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
