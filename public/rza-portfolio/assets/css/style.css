@@ -64,3 +64,17 @@ html[dir="ltr"] .ft li{padding-inline:28px 0}
 .project-body{margin-top:16px;padding-top:14px;border-top:1px solid var(--edge);white-space:normal}
 html[dir="ltr"] .project-body{line-height:1.85}
 html[dir="rtl"] .project-body{line-height:2}
+
+
+.eyebrow{display:inline-block;margin:0 0 10px;color:var(--gold,#c99a62);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase}
+.intro{max-width:760px;line-height:1.9;color:var(--muted)}
+.hd>div:first-child{max-width:900px}
+.sv{padding:24px;min-height:190px}
+.sv>p{line-height:1.9;color:var(--muted)}
+.cs{margin:34px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.cs>div{padding:22px;border:1px solid var(--edge);background:rgba(255,255,255,.025)}
+.cs h3{margin:10px 0 8px}
+.cs p{line-height:1.85;color:var(--muted)}
+.fs>div{display:flex;align-items:flex-start;gap:10px}
+.ab{max-width:850px;line-height:2.1}
+@media(max-width:700px){.sv{min-height:0}.intro{font-size:.95rem}.cs{grid-template-columns:1fr}}
