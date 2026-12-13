@@ -7,6 +7,7 @@ use App\Models\Project;
 use App\Models\ProjectCategory;
 use App\Models\Setting;
 use App\Models\Technology;
+use Illuminate\Support\Str;
 
 class PortfolioController extends Controller
 {
@@ -20,25 +21,29 @@ class PortfolioController extends Controller
     public function index()
     {
         $cfg = Setting::map();
-        $q = Project::where('is_published', true)->with(['category', 'images']);
-        $projects = ($cfg['sort_mode'] === 'newest' ? $q->latest('id') : $q->orderBy('sort')->orderByDesc('id'))->get();
+        $query = Project::where('is_published', true)->with(['category', 'images']);
+        $projects = ($cfg['sort_mode'] === 'newest'
+            ? $query->latest('id')
+            : $query->orderBy('sort')->orderByDesc('id'))->get();
 
+        // Keep the existing payload contract for the admin-managed House portfolio
+        // and expose a separate view model for the RZA Casebook presentation.
         $payload = [
             'cats' => ProjectCategory::orderBy('sort')->orderBy('id')->pluck('name')->all(),
-            'projects' => $projects->map(fn (Project $p) => [
-                't' => $p->title,
-                'b' => $p->badge ?: ($p->category?->name ?? ''),
-                'd' => (string) $p->summary,
-                'c' => $p->category?->name,
-                'client' => $p->client ?: 'Private',
-                'tech' => (string) $p->tech,
-                'g' => self::GRADIENTS[$p->id % count(self::GRADIENTS)],
-                'img' => $p->coverUrl(),
-                'demo' => $p->demo_url ?: '#',
-                'src' => $p->source_url ?: '#',
-                'page' => route('portfolio.show', $p),
-                'gl' => $p->images->map->url()->values()->all(),
-                'f' => (bool) $p->is_featured,
+            'projects' => $projects->map(fn (Project $project) => [
+                't' => $project->title,
+                'b' => $project->badge ?: ($project->category?->name ?? ''),
+                'd' => (string) $project->summary,
+                'c' => $project->category?->name,
+                'client' => $project->client ?: 'Private',
+                'tech' => (string) $project->tech,
+                'g' => self::GRADIENTS[$project->id % count(self::GRADIENTS)],
+                'img' => $project->coverUrl(),
+                'demo' => $project->demo_url ?: '#',
+                'src' => $project->source_url ?: '#',
+                'page' => route('portfolio.show', $project),
+                'gl' => $project->images->map->url()->values()->all(),
+                'f' => (bool) $project->is_featured,
             ])->values()->all(),
             'cfg' => [
                 'featuredCount' => max(1, (int) $cfg['featured_count']),
@@ -49,8 +54,32 @@ class PortfolioController extends Controller
             ],
         ];
 
-        return view('portfolio.index', [
+        $categories = ProjectCategory::query()
+            ->withCount(['projects' => fn ($query) => $query->where('is_published', true)])
+            ->orderBy('sort')
+            ->orderBy('id')
+            ->get()
+            ->map(fn (ProjectCategory $category) => [
+                'name' => $category->name,
+                'slug' => Str::slug($category->name),
+                'count' => $category->projects_count,
+            ]);
+
+        $casebookProjects = $projects->map(fn (Project $project) => [
+            'slug' => $project->slug,
+            'name' => $project->title,
+            'type' => $project->badge ?: ($project->category?->name ?? 'Project'),
+            'category' => Str::slug($project->category?->name ?? 'other'),
+            'summary' => (string) $project->summary,
+            'image' => $project->coverUrl(),
+            'video' => '',
+            'featured' => (bool) $project->is_featured,
+        ])->values();
+
+        return view('pages.portfolio.index', [
             'payload' => $payload,
+            'projects' => $casebookProjects,
+            'categories' => $categories,
             'technologies' => Technology::active()->get(),
             'steps' => ProcessStep::orderBy('sort')->orderBy('id')->get(),
         ]);
@@ -61,6 +90,29 @@ class PortfolioController extends Controller
         abort_unless($project->is_published, 404);
         $project->load('category', 'images');
 
-        return view('portfolio.show', compact('project'));
+        $gallery = $project->images->map->url()->values()->all();
+        $cover = $project->coverUrl();
+        if ($cover) {
+            array_unshift($gallery, $cover);
+        }
+
+        $projectData = [
+            'slug' => $project->slug,
+            'name' => $project->title,
+            'type' => $project->badge ?: ($project->category?->name ?? 'Project'),
+            'summary' => (string) $project->summary,
+            'image' => $cover,
+            'video' => '',
+            'live_url' => $project->demo_url,
+            'source_url' => $project->source_url,
+            'technologies' => $project->techList(),
+            'features' => [],
+            'gallery' => array_values(array_unique($gallery)),
+            'challenge' => null,
+            'solution' => null,
+            'result' => null,
+        ];
+
+        return view('pages.portfolio.show', ['project' => $projectData]);
     }
 }
