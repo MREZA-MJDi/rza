@@ -68,6 +68,15 @@
         </article>
     </section>
 
+    @if(!empty($project['body']))
+        <section class="rza-case-notes rza-project-body">
+            <article>
+                <span>PROJECT NOTES</span>
+                <div class="prose" dir="auto">{!! \Illuminate\Support\Str::markdown($project['body'], ['html_input' => 'strip', 'allow_unsafe_links' => false]) !!}</div>
+            </article>
+        </section>
+    @endif
+
     @if(!empty($project['challenge']) || !empty($project['solution']) || !empty($project['result']))
         <section class="rza-case-notes">
             @foreach([['challenge','01 / THE CHALLENGE','The challenge'],['solution','02 / THE APPROACH','The solution'],['result','03 / THE OUTCOME','The result']] as [$key,$eyebrow,$heading])
