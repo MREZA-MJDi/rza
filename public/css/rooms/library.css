@@ -260,3 +260,11 @@ body[data-room="library"]{
   .search input{width:100%}
   .search{flex:1 1 100%}
 }
+
+
+/* Language and account actions in the library navigation. */
+.spine-tools{display:grid;gap:.4rem;margin-top:.25rem}
+.spine-tools a{display:flex;align-items:center;justify-content:center;min-height:34px;padding:.4rem .65rem;border:1px solid #5a3a26;border-radius:6px;color:#e3c58f;font-size:.78rem}
+.spine-tools a:first-child{background:#ffffff08}
+.spine-tools a:hover{border-color:#d5a85b;color:#fff}
+@media(max-width:860px){.spine-tools{display:flex;flex-wrap:wrap;justify-content:center}}
