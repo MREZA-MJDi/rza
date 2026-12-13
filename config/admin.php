@@ -19,7 +19,7 @@ return [
     'resources' => [
         'projects' => [
             'model' => Project::class, 'label' => 'پروژه‌ها', 'icon' => '🧩',
-            'columns' => ['title' => 'عنوان', 'badge' => 'برچسب', 'is_featured' => 'ویژه', 'is_published' => 'منتشرشده'],
+            'columns' => ['title' => 'عنوان', 'badge' => 'نوع راهکار', 'status' => 'وضعیت اجرا', 'is_published' => 'منتشرشده'],
             'actions' => [['label' => 'گالری', 'route' => 'admin.projects.gallery']],
             'fields' => [
                 ['name' => 'title', 'label' => 'عنوان فارسی', 'type' => 'text', 'rules' => 'required|max:160'],
@@ -28,6 +28,14 @@ return [
                 ['name' => 'summary_en', 'label' => 'Short description (English)', 'type' => 'textarea', 'rules' => 'nullable|max:400', 'rows' => 3],
                 ['name' => 'body', 'label' => 'توضیح کامل فارسی', 'type' => 'textarea', 'rules' => 'nullable', 'rows' => 8],
                 ['name' => 'body_en', 'label' => 'Full project description (English)', 'type' => 'textarea', 'rules' => 'nullable', 'rows' => 8],
+                ['name' => 'challenge', 'label' => 'مسئله و چالش', 'type' => 'textarea', 'rules' => 'nullable', 'rows' => 4],
+                ['name' => 'challenge_en', 'label' => 'Challenge (English)', 'type' => 'textarea', 'rules' => 'nullable', 'rows' => 4],
+                ['name' => 'solution', 'label' => 'راهکار اجراشده', 'type' => 'textarea', 'rules' => 'nullable', 'rows' => 4],
+                ['name' => 'solution_en', 'label' => 'Solution (English)', 'type' => 'textarea', 'rules' => 'nullable', 'rows' => 4],
+                ['name' => 'result', 'label' => 'خروجی و وضعیت فعلی', 'type' => 'textarea', 'rules' => 'nullable', 'rows' => 4],
+                ['name' => 'result_en', 'label' => 'Outcome & current status (English)', 'type' => 'textarea', 'rules' => 'nullable', 'rows' => 4],
+                ['name' => 'features', 'label' => 'قابلیت‌ها (هر خط یک مورد)', 'type' => 'textarea', 'rules' => 'nullable', 'rows' => 6],
+                ['name' => 'features_en', 'label' => 'Features (one per line)', 'type' => 'textarea', 'rules' => 'nullable', 'rows' => 6],
                 ['name' => 'tech', 'label' => 'تکنولوژی‌ها (با کاما)', 'type' => 'text', 'rules' => 'nullable|max:200'],
                 ['name' => 'category_id', 'label' => 'دسته‌بندی', 'type' => 'select', 'rules' => 'nullable|exists:project_categories,id', 'null' => true, 'options_from' => [ProjectCategory::class, 'name'], 'empty' => '— بدون دسته —'],
                 ['name' => 'badge', 'label' => 'برچسب فارسی روی کارت', 'type' => 'text', 'rules' => 'nullable|max:60'],
@@ -40,6 +48,23 @@ return [
                 ['name' => 'sort', 'label' => 'ترتیب', 'type' => 'number', 'rules' => 'nullable|integer'],
                 ['name' => 'is_featured', 'label' => 'ویژه', 'type' => 'checkbox', 'rules' => 'boolean'],
                 ['name' => 'is_published', 'label' => 'منتشر شود', 'type' => 'checkbox', 'rules' => 'boolean', 'default' => true],
+            ],
+        ],
+        'portfolio_pages' => [
+            'model' => \\App\\Models\\PortfolioPageContent::class, 'label' => 'محتوای صفحات پورتفولیو', 'icon' => '🌐',
+            'columns' => ['page_key' => 'صفحه', 'locale' => 'زبان', 'title' => 'عنوان', 'is_published' => 'منتشرشده'],
+            'fields' => [
+                ['name' => 'page_key', 'label' => 'شناسه صفحه (portfolio/services/about/contact)', 'type' => 'text', 'rules' => 'required|max:40'],
+                ['name' => 'locale', 'label' => 'زبان (fa یا en)', 'type' => 'select', 'rules' => 'required|in:fa,en', 'options' => ['fa' => 'فارسی', 'en' => 'English']],
+                ['name' => 'eyebrow', 'label' => 'متن بالای عنوان', 'type' => 'text', 'rules' => 'nullable|max:180'],
+                ['name' => 'title', 'label' => 'عنوان صفحه', 'type' => 'text', 'rules' => 'required|max:180'],
+                ['name' => 'summary', 'label' => 'خلاصه صفحه', 'type' => 'textarea', 'rules' => 'nullable|max:500', 'rows' => 4],
+                ['name' => 'body', 'label' => 'متن کامل صفحه', 'type' => 'textarea', 'rules' => 'nullable', 'rows' => 10],
+                ['name' => 'sections', 'label' => 'بخش‌های تکمیلی (JSON)', 'type' => 'textarea', 'rules' => 'nullable', 'rows' => 10, 'help' => 'ساختار محتوای خدمات و بخش‌های تکمیلی به‌صورت JSON.'],
+                ['name' => 'seo_title', 'label' => 'عنوان SEO', 'type' => 'text', 'rules' => 'nullable|max:180'],
+                ['name' => 'seo_description', 'label' => 'توضیحات SEO', 'type' => 'textarea', 'rules' => 'nullable|max:300', 'rows' => 3],
+                ['name' => 'sort', 'label' => 'ترتیب', 'type' => 'number', 'rules' => 'nullable|integer'],
+                ['name' => 'is_published', 'label' => 'انتشار', 'type' => 'checkbox', 'rules' => 'boolean', 'default' => true],
             ],
         ],
         'categories' => [
