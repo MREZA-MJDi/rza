@@ -16,4 +16,9 @@
     <a class="ledger-btn" href="{{ route('cart.show') }}" aria-label="{{ __('house.nav.ledger') }}">
         <x-icon name="ledger"/> {{ __('house.nav.ledger') }} <i>{{ $ledgerCount }}</i>
     </a>
+    <div class="header-tools">
+        <a href="{{ url('/lang/' . (app()->isLocale('fa') ? 'en' : 'fa')) }}" aria-label="{{ app()->isLocale('fa') ? 'Switch to English' : 'تغییر زبان به فارسی' }}">{{ app()->isLocale('fa') ? 'EN' : 'فا' }}</a>
+        <a href="{{ auth()->check() ? route('account') : route('login') }}">{{ auth()->check() ? (app()->isLocale('fa') ? 'حساب من' : 'My account') : (app()->isLocale('fa') ? 'ورود' : 'Sign in') }}</a>
+        @guest<a href="{{ route('register') }}">{{ app()->isLocale('fa') ? 'ثبت‌نام' : 'Register' }}</a>@endguest
+    </div>
 </header>
