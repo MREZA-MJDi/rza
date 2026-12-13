@@ -39,6 +39,7 @@ window.RZA = {
     api: { lead: @json(route('request.store')) },
     lang: @json(app()->getLocale()),
     langSwitch: @json(url('/lang')),
+    isAuthenticated: @json(auth()->check()),
     accountUrl: @json(auth()->check() ? route('account') : route('login')),
     registerUrl: @json(route('register')),
     accountLabel: @json(auth()->check() ? (app()->isLocale('fa') ? 'حساب من' : 'My account') : (app()->isLocale('fa') ? 'ورود' : 'Sign in')),
