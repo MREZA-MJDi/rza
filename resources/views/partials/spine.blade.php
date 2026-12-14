@@ -34,6 +34,12 @@
 
     <a class="btn btn--block spine-talk" href="{{ $talkUrl }}">{{ $talkLabel }} <x-icon name="send" class="flip-rtl"/></a>
 
+    <div class="spine-tools">
+        <a href="{{ url('/lang/' . (app()->isLocale('fa') ? 'en' : 'fa')) }}">{{ app()->isLocale('fa') ? 'English' : 'فارسی' }}</a>
+        <a href="{{ auth()->check() ? route('account') : route('login') }}">{{ auth()->check() ? (app()->isLocale('fa') ? 'حساب من' : 'My account') : (app()->isLocale('fa') ? 'ورود' : 'Sign in') }}</a>
+        @guest<a href="{{ route('register') }}">{{ app()->isLocale('fa') ? 'ثبت‌نام' : 'Create account' }}</a>@endguest
+    </div>
+
     <div class="soc spine-soc">
         @foreach($socials as $name => $url)
             @if($url)<a href="{{ $url }}" target="_blank" rel="noopener" aria-label="{{ ucfirst($name) }}"><x-icon :name="$name"/></a>@endif

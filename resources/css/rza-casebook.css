@@ -237,3 +237,153 @@ body.rza-modal-open { overflow: hidden; }
 .rza-video-frame iframe { position: absolute; inset: 0; }
 .rza-video-frame:has(iframe), .rza-video-frame:has(video) { display: block; position: relative; padding: 0; min-height: 310px; }
 .rza-project-card[hidden] { display: none !important; }
+
+
+/* RZA archive — immersive journal / open casebook direction */
+.rza-casebook-page { grid-template-columns: 218px minmax(0,1fr); gap: 18px; margin-top: 18px; }
+.rza-archive-sidebar { top: 14px; }
+.rza-journal-panel { padding: 14px 12px 12px; background: linear-gradient(160deg,rgba(37,25,18,.98),rgba(10,8,7,.99)); }
+.rza-journal-title { display:flex; align-items:center; gap:10px; padding: 3px 8px 13px; color:#d5b17d; border-bottom:1px solid rgba(172,128,78,.32); font: 600 15px var(--rza-serif); letter-spacing:.12em; }
+.rza-journal-title span { font-size:22px; color:#b98b56; }
+.rza-journal-nav { display:grid; gap:3px; padding:9px 0 12px; border-bottom:1px solid rgba(172,128,78,.25); }
+.rza-journal-nav a,.rza-journal-nav button { display:flex; align-items:center; gap:11px; min-height:37px; padding:0 9px; color:#b39a79; border:1px solid transparent; background:transparent; text-align:left; font:13px var(--rza-serif); cursor:pointer; transition:.2s; }
+.rza-journal-nav a span,.rza-journal-nav button span { width:20px; color:#b48a5c; text-align:center; font-size:16px; }
+.rza-journal-nav a:hover,.rza-journal-nav button:hover,.rza-journal-nav a.is-current { color:#f0d7b1; border-color:rgba(173,125,72,.45); background:linear-gradient(90deg,rgba(126,46,34,.55),rgba(62,34,23,.4)); }
+.rza-journal-categories { display:grid; gap:4px; padding-top:12px; }
+.rza-journal-categories > small { padding:0 8px 5px; color:#80694f; font:9px var(--rza-mono); letter-spacing:.16em; }
+.rza-journal-categories button { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:30px; padding:0 8px; color:#aa9679; border:1px solid transparent; background:transparent; text-align:left; font:11px var(--rza-serif); cursor:pointer; }
+.rza-journal-categories button b { color:#d5b88d; font:10px var(--rza-mono); }
+.rza-journal-categories button:hover,.rza-journal-categories button.is-active { color:#f1ddbd; border-color:rgba(164,69,55,.52); background:rgba(112,38,29,.32); }
+.rza-portfolio-masthead { min-height:178px; display:flex; align-items:center; justify-content:center; gap:25px; position:relative; margin-bottom:18px; padding:22px; overflow:hidden; border:1px solid rgba(169,124,75,.38); background:radial-gradient(ellipse at 50% 110%,rgba(130,74,38,.22),transparent 60%),linear-gradient(100deg,rgba(7,6,5,.88),rgba(31,20,14,.68),rgba(7,6,5,.9)); box-shadow:inset 0 0 0 4px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35); }
+.rza-portfolio-masthead::before,.rza-portfolio-masthead::after { content:""; position:absolute; top:50%; width:18%; height:1px; background:linear-gradient(90deg,transparent,rgba(179,132,79,.65)); }
+.rza-portfolio-masthead::before { left:0; }.rza-portfolio-masthead::after { right:0; transform:rotate(180deg); }
+.rza-masthead-mark { color:#e7d6ba; font:900 clamp(58px,7vw,92px)/.8 Arial,sans-serif; letter-spacing:-.14em; padding-right:.12em; text-shadow:0 3px 0 #583b29,0 0 28px rgba(183,121,68,.4); transform:skewX(-7deg); }
+.rza-masthead-mark span { color:#a8322c; }
+.rza-portfolio-masthead > div:nth-child(2) { text-align:center; }
+.rza-portfolio-masthead > div:nth-child(2) > span { color:#b38d61; font:9px var(--rza-mono); letter-spacing:.32em; }
+.rza-portfolio-masthead h1 { margin:8px 0 7px; color:#eee0c7; font:600 clamp(21px,2.4vw,31px)/1 var(--rza-serif); letter-spacing:.23em; }
+.rza-portfolio-masthead h1 b { font-weight:400; }
+.rza-portfolio-masthead p { margin:0; color:#b7a184; font:9px var(--rza-mono); letter-spacing:.42em; }
+.rza-masthead-index { position:absolute; right:17px; bottom:12px; color:#846b4d; font:8px var(--rza-mono); letter-spacing:.12em; }
+.rza-masthead-index i { color:#a83830; font-style:normal; padding:0 5px; }
+.rza-case-tabs { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px; margin:0 12px -1px; position:relative; z-index:4; }
+.rza-case-tabs a { min-height:57px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; color:#d8bd96; border:1px solid #8a6340; border-bottom:0; background:linear-gradient(180deg,#49301e,#24170f); box-shadow:inset 0 0 0 2px rgba(0,0,0,.35); font:12px var(--rza-serif); transition:.2s; }
+.rza-case-tabs a span { font:18px Arial,sans-serif; color:#d3ad79; }
+.rza-case-tabs a:hover,.rza-case-tabs a.is-active { color:#392516; border-color:#c49b67; background:linear-gradient(180deg,#f0dcb8,#c5a176); transform:translateY(-3px); }
+.rza-case-tabs a:hover span,.rza-case-tabs a.is-active span { color:#7f3026; }
+.rza-archive-book { min-height:510px; padding:12px; grid-template-columns:1fr 1fr; border-width:9px; }
+.rza-archive-book .rza-book-page { padding:27px 28px; }
+.rza-archive-book .rza-book-page-left { padding-right:34px; }
+.rza-archive-book .rza-book-page-right { display:block; padding-left:37px; }
+.rza-archive-book .rza-book-page h2 { margin:11px 0 7px; color:#2c1e14; font:700 clamp(25px,2.5vw,36px)/1.05 var(--rza-serif); }
+.rza-featured-preview { display:block; position:relative; height:165px; margin:14px 0 14px; overflow:hidden; border:7px solid #63452d; outline:1px solid rgba(78,47,24,.7); background:#21160f; box-shadow:0 6px 12px rgba(52,31,16,.3); }
+.rza-featured-preview img { width:100%; height:100%; display:block; object-fit:cover; filter:sepia(.13) contrast(1.05); }
+.rza-featured-preview .rza-preview-play { position:absolute; top:50%; left:50%; display:grid; place-items:center; width:45px; height:45px; transform:translate(-50%,-50%); border:1px solid rgba(255,235,202,.85); border-radius:50%; color:#fff0d6; background:rgba(15,10,7,.68); font:20px Arial; }
+.rza-featured-preview small { position:absolute; right:7px; bottom:6px; padding:4px 6px; color:#f0dfc3; background:rgba(0,0,0,.75); font:8px var(--rza-mono); letter-spacing:.1em; }
+.rza-featured-tech { border-top:1px solid rgba(103,69,38,.3); padding-top:10px; }
+.rza-featured-tech b { color:#503821; font:700 13px var(--rza-serif); }
+.rza-featured-tech div { display:flex; flex-wrap:wrap; gap:6px; margin-top:7px; }
+.rza-featured-tech span { padding:4px 7px; color:#69482c; border:1px solid rgba(107,73,43,.34); background:rgba(255,245,222,.28); font:10px var(--rza-mono); }
+.rza-featured-facts > .rza-book-kicker { display:block; margin-top:6px; }
+.rza-featured-facts h2 { padding-bottom:9px; border-bottom:1px solid rgba(91,61,36,.28); }
+.rza-featured-facts dl { margin:13px 0 18px; display:grid; gap:0; }
+.rza-featured-facts dl div { min-height:34px; display:flex; align-items:center; justify-content:space-between; gap:12px; border-bottom:1px solid rgba(91,61,36,.22); color:#46301e; font:12px var(--rza-serif); }
+.rza-featured-facts dt { color:#765538; white-space:nowrap; }.rza-featured-facts dd { margin:0; text-align:right; color:#352316; }
+.rza-featured-facts dd a { color:#8d3329; text-decoration:underline; text-underline-offset:3px; }
+.rza-featured-results { margin-top:10px; }
+.rza-featured-results h3 { margin:0 0 8px; color:#4b321f; font:700 16px var(--rza-serif); }
+.rza-featured-results ul { list-style:none; margin:0; padding:0; display:grid; gap:6px; color:#543b26; font:12px var(--rza-serif); }
+.rza-featured-results li::first-letter { color:#8c3328; }
+.rza-case-open { margin-top:14px; }
+.rza-archive-section { margin-top:28px; scroll-margin-top:20px; }
+.rza-portfolio-toolbar { margin:10px 0 14px; }
+.rza-archive-note { color:#8e795e; font:10px var(--rza-mono); letter-spacing:.08em; }
+.rza-portfolio-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.rza-casebook-lower { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; margin-top:24px; scroll-margin-top:20px; }
+.rza-casebook-lower > * { min-width:0; }
+.rza-casebook-lower .rza-contact-card { grid-column:1/-1; min-height:150px; }
+.rza-archive-endnote { display:flex; align-items:center; justify-content:center; gap:15px; margin:25px 0 12px; color:#80694e; font:9px var(--rza-mono); letter-spacing:.2em; }
+.rza-archive-endnote span { color:#a33b31; }
+.rza-archive-links { display:flex; justify-content:center; gap:22px; padding:12px; border-top:1px solid rgba(160,118,69,.24); color:#aa8e69; font:11px var(--rza-serif); }
+.rza-archive-links a:hover,.rza-archive-links button:hover { color:#e6c99c; }
+.rza-archive-links button { padding:0; color:inherit; border:0; background:none; cursor:pointer; font:inherit; }
+.rza-empty-book { min-height:330px; }.rza-empty-book .rza-book-page { display:flex; flex-direction:column; justify-content:center; }.rza-empty-book img { width:100%; max-height:270px; object-fit:contain; mix-blend-mode:multiply; opacity:.65; }
+@media(max-width:900px) {
+ .rza-casebook-page { grid-template-columns:1fr; }
+ .rza-archive-sidebar { position:static; }
+ .rza-journal-panel { display:grid; grid-template-columns:1fr 1.15fr; gap:8px 15px; }
+ .rza-journal-title { grid-column:1/-1; }
+ .rza-journal-nav { grid-template-columns:repeat(3,minmax(0,1fr)); border-bottom:0; padding:4px 0; }
+ .rza-journal-nav a,.rza-journal-nav button { font-size:11px; }
+ .rza-journal-categories { align-content:start; border-left:1px solid rgba(172,128,78,.25); padding:7px 0 7px 10px; }
+ .rza-sidebar-motto { display:none; }
+}
+@media(max-width:600px) {
+ .rza-portfolio-masthead { min-height:130px; gap:13px; padding:15px 8px; }
+ .rza-masthead-mark { font-size:47px; }
+ .rza-portfolio-masthead > div:nth-child(2) > span { font-size:7px; letter-spacing:.15em; }
+ .rza-portfolio-masthead h1 { font-size:17px; letter-spacing:.12em; }
+ .rza-portfolio-masthead p { font-size:7px; letter-spacing:.18em; }
+ .rza-masthead-index { display:none; }
+ .rza-journal-panel { grid-template-columns:1fr; }
+ .rza-journal-nav { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .rza-journal-categories { border-left:0; border-top:1px solid rgba(172,128,78,.25); padding:9px 0 0; grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .rza-journal-categories > small { grid-column:1/-1; }
+ .rza-case-tabs { gap:3px; margin:0 4px -1px; }
+ .rza-case-tabs a { min-height:48px; font-size:9px; }
+ .rza-case-tabs a span { font-size:15px; }
+ .rza-archive-book { grid-template-columns:1fr; padding:8px; }
+ .rza-archive-book::after { display:none; }
+ .rza-archive-book .rza-book-page { padding:19px 17px; }
+ .rza-archive-book .rza-book-page-left { border-right:0; border-bottom:1px solid rgba(101,68,39,.32); padding-right:17px; }
+ .rza-archive-book .rza-book-page-right { padding-left:17px; }
+ .rza-featured-preview { height:180px; }
+ .rza-featured-facts { min-height:360px; }
+ .rza-portfolio-grid { grid-template-columns:1fr; }
+ .rza-casebook-lower { grid-template-columns:1fr; }
+ .rza-casebook-lower .rza-contact-card { grid-column:auto; }
+ .rza-archive-links { flex-wrap:wrap; gap:12px; }
+}
+
+
+body.rza-body:has(.rza-casebook-page) {
+    background:
+        linear-gradient(90deg,rgba(8,6,5,.88),rgba(12,8,6,.68) 48%,rgba(7,5,4,.9)),
+        linear-gradient(180deg,rgba(8,6,5,.15),#0b0806 88%),
+        url('/images/rza-casebook/spirits_cabinet_shelf.webp') center 18% / cover fixed,
+        #0d0907;
+}
+
+/* ==========================================================================
+   Persian / RTL support (added with lang/fa). Keep this block at the end.
+   Illustrated objects (books) keep their LTR geometry so seals, spines and
+   clips stay in place; the text inside each page flows right-to-left.
+   ========================================================================== */
+@font-face { font-family: 'Vazirmatn'; font-weight: 400; font-display: swap; src: url('/fonts/vazirmatn-arabic-400-normal.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC, U+200C-200E; }
+@font-face { font-family: 'Vazirmatn'; font-weight: 500; font-display: swap; src: url('/fonts/vazirmatn-arabic-500-normal.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC, U+200C-200E; }
+@font-face { font-family: 'Vazirmatn'; font-weight: 700; font-display: swap; src: url('/fonts/vazirmatn-arabic-700-normal.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC, U+200C-200E; }
+
+html[dir='rtl'] { --rza-serif: 'Vazirmatn', Tahoma, 'Palatino Linotype', serif; --rza-sans: 'Vazirmatn', Tahoma, Arial, sans-serif; --rza-mono: 'Vazirmatn', Tahoma, monospace; }
+html[dir='rtl'] body.rza-body { line-height: 1.8; }
+/* letter-spacing breaks Arabic-script joining; logos keep their custom spacing */
+html[dir='rtl'] :where(h1, h2, h3, h4, p, small, dt, dd, li, label, a, button, strong, b, i, em):not([class*='mark']):not([class*='mark'] *):not([class*='seal'] *):not([class*='emblem']) { letter-spacing: 0 !important; }
+
+html[dir='rtl'] .rza-main-nav a { border-right: 0; border-left: 1px solid rgba(162, 122, 78, .22); }
+html[dir='rtl'] .rza-main-nav a:last-child { border-left: 0; }
+html[dir='rtl'] .rza-book-kicker span { margin-left: 0; margin-right: 6px; }
+html[dir='rtl'] .rza-section-heading > a span { margin-left: 0; margin-right: 8px; }
+html[dir='rtl'] .rza-project-type { left: auto; right: 8px; }
+html[dir='rtl'] .rza-project-type i { margin-right: 0; margin-left: 5px; }
+html[dir='rtl'] .rza-detail-paper dd, html[dir='rtl'] .rza-featured-facts dd, html[dir='rtl'] .rza-copyright { text-align: left; }
+html[dir='rtl'] .rza-journal-nav a, html[dir='rtl'] .rza-journal-nav button { text-align: right; }
+
+/* mirror directional arrows */
+html[dir='rtl'] :is(.rza-small-action, .rza-paper-link, .rza-contact-button, .rza-submit-button, .rza-section-heading > a, .rza-top-contact) > :is(span, b), html[dir='rtl'] .rza-arrow { display: inline-block; transform: scaleX(-1); }
+
+/* books: LTR geometry, RTL text */
+html[dir='rtl'] :is(.rza-hero-book, .rza-archive-book, .rza-show-book, .rza-detail-book) { direction: ltr; }
+html[dir='rtl'] :is(.rza-book-page, .rza-show-page, .rza-detail-paper) { direction: rtl; text-align: right; }
+
+/* language switch (sits at the end of the main nav) and selected quick-view card */
+.rza-lang-switch { font-family: 'Vazirmatn', var(--rza-serif); font-weight: 500; }
+.rza-project-card.is-selected { outline: 1px solid var(--rza-red-bright); outline-offset: 3px; }

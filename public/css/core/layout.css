@@ -56,3 +56,12 @@
 .soc a{display:grid;place-items:center;width:2rem;height:2rem;color:var(--mu);border-radius:50%;transition:color var(--t-fast)}
 .soc a:hover{color:var(--ac)}
 .soc .ic{width:1.15rem;height:1.15rem}
+
+
+/* Global language and customer-account controls. */
+.header-tools{display:flex;align-items:center;gap:.45rem;flex:none}
+.header-tools a{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:.35rem .7rem;border:1px solid var(--ln);border-radius:6px;color:var(--fg);font-size:.76rem;white-space:nowrap}
+.header-tools a:first-child{color:var(--ac)}
+.header-tools a:hover{border-color:var(--ac)}
+@media(max-width:860px){.header-tools{margin-inline-start:auto}.header-tools a{font-size:.72rem;padding:.3rem .55rem}}
+@media(max-width:480px){.header-tools{width:100%;justify-content:flex-end;order:4}}

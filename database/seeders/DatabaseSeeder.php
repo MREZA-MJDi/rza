@@ -31,24 +31,18 @@ class DatabaseSeeder extends Seeder
     /** محتوای نمونه تا سایت خالی نباشد. از پنل ادمین پاک یا ویرایششان کن. */
     private function sampleContent(): void
     {
-        $cat = collect(['Web Development', 'Mobile Apps', 'UI/UX Design', 'Video Production', 'Digital Marketing'])
-            ->mapWithKeys(fn ($n, $i) => [$n => ProjectCategory::create(['name' => $n, 'sort' => $i])->id]);
-        $rows = [
-            ['Sila Gallery', 'Web Development', 'Web Development', 'A modern e-commerce platform with elegant design.', 'Laravel, React, Tailwind', 1],
-            ['Sheykhan Academy', 'Web Development', 'LMS Platform', 'Advanced learning platform with full features.', 'Laravel, Vue, MySQL', 1],
-            ['Gil Restaurant', 'Web Development', 'Restaurant & QR Menu', 'Smart restaurant menu & POS system.', 'Laravel, Livewire, MySQL', 1],
-            ['Farzindev', 'Mobile Apps', 'E-Commerce', 'Modern online store with great UX.', 'Next.js, Laravel API', 1],
-            ['Pay Wallet', 'Mobile Apps', 'Mobile App', 'Wallet and payments app.', 'React Native, Laravel', 0],
-            ['Nova Brand UI', 'UI/UX Design', 'UI/UX Design', 'Design system and landing.', 'Figma, Tailwind', 0],
-            ['Atlas Dashboard', 'UI/UX Design', 'UI/UX Design', 'Analytics dashboard concept.', 'Figma, React', 0],
-            ['Reels Pack', 'Video Production', 'Video Production', 'Reels and promo edits.', 'Premiere, After Effects', 0],
-            ['Brand Teaser', 'Video Production', 'Video Production', 'Cinematic brand teaser.', 'DaVinci Resolve', 0],
-            ['Growth Campaign', 'Digital Marketing', 'Digital Marketing', 'Social growth campaign.', 'Meta Ads, SEO', 0],
-        ];
-        foreach ($rows as $i => [$title, $c, $badge, $summary, $tech, $featured]) {
-            Project::create(['title' => $title, 'category_id' => $cat[$c], 'badge' => $badge, 'summary' => $summary, 'tech' => $tech,
-                'client' => 'Private', 'status' => 'live', 'is_featured' => (bool) $featured, 'sort' => $i]);
+        foreach ([
+            ['سامانه‌های فروش', 'Commerce Systems'],
+            ['سامانه‌های مدیریتی', 'Business Platforms'],
+            ['آموزش و یادگیری', 'Learning Platforms'],
+            ['ابزارهای تخصصی', 'Specialized Tools'],
+            ['تجربه‌های دیجیتال', 'Digital Experiences'],
+        ] as $i => [$fa, $en]) {
+            ProjectCategory::updateOrCreate(['name' => $fa], ['name_en' => $en, 'sort' => $i]);
         }
+
+        // Portfolio case studies are inserted by the portfolio-content migration.
+        // Do not seed invented client names or demo projects here.
         foreach ([['Laravel', 'L', '#ff2d20'], ['React', '⚛', '#61dafb'], ['Next.js', 'N', '#ffffff'], ['Tailwind CSS', '~', '#38bdf8'],
                   ['PHP', 'php', '#8892bf'], ['MySQL', 'My', '#4a90c0'], ['Docker', '⛴', '#2496ed'], ['Git', '✦', '#f05033']] as $i => [$n, $sym, $col]) {
             Technology::create(['name' => $n, 'symbol' => $sym, 'color' => $col, 'sort' => $i]);
