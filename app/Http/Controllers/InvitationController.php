@@ -10,7 +10,7 @@ class InvitationController extends Controller
 {
     public function index(Request $request)
     {
-        $invitations = $request->user()->invitations()->withCount('responses')->latest()->paginate(12);
+        $invitations = $request->user()->invitations()->withCount('responses')->with('responses')->latest()->paginate(12);
 
         return view('invitations.index', compact('invitations'));
     }
