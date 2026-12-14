@@ -12,6 +12,15 @@
             <h2>{{ $invitation->title }}</h2><p>{{ $invitation->host_name }} · {{ $invitation->responses_count }} {{ $fa ? 'پاسخ' : 'responses' }}</p>
             <a href="{{ route('invitations.show',$invitation->slug) }}">{{ $fa ? 'مشاهده لینک دعوت' : 'Open invitation' }}</a>
             <button type="button" onclick="navigator.clipboard.writeText('{{ route('invitations.show',$invitation->slug) }}')">{{ $fa ? 'کپی لینک' : 'Copy link' }}</button>
+            @if($invitation->responses->isNotEmpty())
+                <details style="margin-top:14px"><summary>{{ $fa ? 'مشاهده پاسخ مهمان‌ها' : 'View guest replies' }}</summary>
+                    <ul style="margin-top:10px;padding-inline-start:20px">
+                    @foreach($invitation->responses as $reply)
+                        <li>{{ $reply->guest_name }} — {{ ['yes' => ($fa ? 'می‌آیم' : 'Attending'), 'no' => ($fa ? 'نمی‌آیم' : 'Declined'), 'maybe' => ($fa ? 'شاید' : 'Maybe')][$reply->response] }} · {{ $reply->guest_count }} {{ $fa ? 'نفر' : 'guests' }} @if($reply->note) — {{ $reply->note }} @endif</li>
+                    @endforeach
+                    </ul>
+                </details>
+            @endif
         </article>
     @empty
         <p>{{ $fa ? 'هنوز دعوت‌نامه‌ای نساخته‌ای.' : 'You have not created an invitation yet.' }}</p>
