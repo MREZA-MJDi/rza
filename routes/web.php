@@ -51,7 +51,7 @@ Route::get('/projects/{project}', fn (\App\Models\Project $project) => redirect(
 Route::get('/portfolio', [PortfolioController::class, 'index'])->name('portfolio.index');
 Route::get('/portfolio/{project}', [PortfolioController::class, 'show'])->name('portfolio.show');
 
-Route::get('/shop', [ShopController::class, 'index'])->name('shop.index');
+Route::get('/invite/{slug}', [InvitationController::class, 'show'])->name('invitations.show');\nRoute::post('/invite/{slug}/rsvp', [InvitationController::class, 'respond'])->middleware('throttle:5,1')->name('invitations.respond');\n\nRoute::get('/shop', [ShopController::class, 'index'])->name('shop.index');
 Route::get('/shop/{product}', [ShopController::class, 'show'])->name('shop.show');
 Route::get('/cart', [CartController::class, 'show'])->name('cart.show');
 Route::post('/cart/{product}', [CartController::class, 'add'])->name('cart.add');
