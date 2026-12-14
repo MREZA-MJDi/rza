@@ -71,15 +71,17 @@ return [
     ],
 
     'apothecary' => [
-        'kicker' => 'Elixirs for makers',
-        'lead' => 'Presets, packs, source code and gift cards, bottled and labelled. Pick a bottle, it goes in your ledger.',
+        'kicker' => 'Digital products, ready to build on',
+        'lead' => 'Explore maintainable source code, complete website projects, admin panels, reusable modules and interface templates, with clear technical details and delivery.',
         'filter' => 'Filter by type',
         'empty' => 'The shelves are empty for now.',
         'types' => [
-            'tool' => 'Editing tools & presets',
-            'giftcard' => 'Gift cards & subscriptions',
-            'projectpack' => 'Project & course packs',
-            'source' => 'Source code (Laravel)',
+            'tool' => 'Digital tools',
+            'giftcard' => 'Subscriptions & services',
+            'projectpack' => 'Ready-made websites & projects',
+            'source' => 'Source code & software projects',
+            'module' => 'Modules & plugins',
+            'template' => 'Templates & UI kits',
         ],
         'add' => 'Add',
         'add_ledger' => 'Add to ledger',
