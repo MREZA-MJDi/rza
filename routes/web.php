@@ -49,11 +49,12 @@ Route::view('/workshop', 'pages.workshop')->name('workshop');
 Route::view('/post-office', 'pages.post')->name('post');
 
 // Old /projects URLs now live in the Library (kept so existing links do not break)
-Route::redirect('/projects', '/portfolio', 301)->name('projects.index');
+Route::redirect('/projects', '/solutions', 301)->name('projects.index');
 Route::get('/projects/{project}', fn (\App\Models\Project $project) => redirect()->route('portfolio.show', $project, 301))->name('projects.show');
 
-Route::get('/portfolio', [PortfolioController::class, 'index'])->name('portfolio.index');
-Route::get('/portfolio/{project}', [PortfolioController::class, 'show'])->name('portfolio.show');
+Route::redirect('/portfolio', '/shop', 301)->name('portfolio.storefront');
+Route::get('/solutions', [PortfolioController::class, 'index'])->name('portfolio.index');
+Route::get('/solutions/{project}', [PortfolioController::class, 'show'])->name('portfolio.show');
 
 Route::get('/invite/{slug}', [InvitationController::class, 'show'])->name('invitations.show');
 Route::post('/invite/{slug}/rsvp', [InvitationController::class, 'respond'])->middleware('throttle:5,1')->name('invitations.respond');
