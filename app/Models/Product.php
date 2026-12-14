@@ -10,10 +10,12 @@ class Product extends Model
     use HasSlug;
 
     public const TYPES = [
-        'tool' => 'ابزار و پریست تدوین',
-        'giftcard' => 'گیفت‌کارت و اشتراک',
-        'projectpack' => 'پکیج پروژه و آموزش',
-        'source' => 'سورس‌کد (لاراول)',
+        'tool' => 'ابزارهای دیجیتال',
+        'giftcard' => 'اشتراک و خدمات دیجیتال',
+        'projectpack' => 'وب‌سایت و پروژه آماده',
+        'source' => 'سورس‌کد و پروژه نرم‌افزاری',
+        'module' => 'ماژول و افزونه',
+        'template' => 'قالب و رابط کاربری',
     ];
 
     protected $guarded = [];

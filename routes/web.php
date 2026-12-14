@@ -6,6 +6,7 @@ use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\DownloadController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\PostController;
@@ -33,6 +34,9 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [\App\Http\Controllers\AccountController::class, 'register'])->middleware('throttle:5,1')->name('register.store');
 });
 Route::middleware('auth')->group(function () {
+    Route::get('/invitations', [InvitationController::class, 'index'])->name('invitations.index');
+    Route::get('/invitations/create', [InvitationController::class, 'create'])->name('invitations.create');
+    Route::post('/invitations', [InvitationController::class, 'store'])->middleware('throttle:10,1')->name('invitations.store');
     Route::get('/account', [\App\Http\Controllers\AccountController::class, 'show'])->name('account');
     Route::post('/logout', [\App\Http\Controllers\AccountController::class, 'logout'])->name('logout');
 });
@@ -45,11 +49,15 @@ Route::view('/workshop', 'pages.workshop')->name('workshop');
 Route::view('/post-office', 'pages.post')->name('post');
 
 // Old /projects URLs now live in the Library (kept so existing links do not break)
-Route::redirect('/projects', '/portfolio', 301)->name('projects.index');
+Route::redirect('/projects', '/solutions', 301)->name('projects.index');
 Route::get('/projects/{project}', fn (\App\Models\Project $project) => redirect()->route('portfolio.show', $project, 301))->name('projects.show');
 
-Route::get('/portfolio', [PortfolioController::class, 'index'])->name('portfolio.index');
-Route::get('/portfolio/{project}', [PortfolioController::class, 'show'])->name('portfolio.show');
+Route::redirect('/portfolio', '/shop', 301)->name('portfolio.storefront');
+Route::get('/solutions', [PortfolioController::class, 'index'])->name('portfolio.index');
+Route::get('/solutions/{project}', [PortfolioController::class, 'show'])->name('portfolio.show');
+
+Route::get('/invite/{slug}', [InvitationController::class, 'show'])->name('invitations.show');
+Route::post('/invite/{slug}/rsvp', [InvitationController::class, 'respond'])->middleware('throttle:5,1')->name('invitations.respond');
 
 Route::get('/shop', [ShopController::class, 'index'])->name('shop.index');
 Route::get('/shop/{product}', [ShopController::class, 'show'])->name('shop.show');
