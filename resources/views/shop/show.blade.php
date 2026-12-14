@@ -33,7 +33,8 @@
             @endif
             <div class="prose" dir="auto">{!! \Illuminate\Support\Str::markdown((string) $product->description, ['html_input' => 'strip', 'allow_unsafe_links' => false]) !!}</div>
 
-            @if($product->requirements)<div class="prose" dir="auto"><h3>{{ app()->isLocale('fa') ? 'پیش‌نیازها و نصب' : 'Requirements & setup' }}</h3>{{ $product->requirements }}</div>@endif\n            <div class="item-buy">
+            @if($product->requirements)<div class="prose" dir="auto"><h3>{{ app()->isLocale('fa') ? 'پیش‌نیازها و نصب' : 'Requirements & setup' }}</h3>{{ $product->requirements }}</div>@endif
+            <div class="item-buy">
                 <span class="price">{{ number_format($product->price) }}<small>{{ __('house.common.currency') }}</small>@if($product->old_price)<s>{{ number_format($product->old_price) }}</s>@endif</span>
                 @if($product->inStock())
                     <form method="POST" action="{{ route('cart.add', $product) }}">
