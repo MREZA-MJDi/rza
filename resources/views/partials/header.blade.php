@@ -13,6 +13,7 @@
         @endforeach
     </nav>
 
+    <a class="invitation-link" href="{{ auth()->check() ? route('invitations.index') : route('login') }}" style="white-space:nowrap">{{ app()->isLocale('fa') ? 'دعوت‌نامه‌ساز' : 'Invitation Studio' }}</a>
     <a class="ledger-btn" href="{{ route('cart.show') }}" aria-label="{{ __('house.nav.ledger') }}">
         <x-icon name="ledger"/> {{ __('house.nav.ledger') }} <i>{{ $ledgerCount }}</i>
     </a>
