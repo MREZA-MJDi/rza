@@ -34,7 +34,7 @@ return [
     'rooms' => [
         'hall' => ['name' => 'Hall', 'sub' => 'Home', 'blurb' => 'The entrance. Start here.'],
         'workshop' => ['name' => 'Workshop', 'sub' => 'Services', 'blurb' => 'Drawn, measured, built: what we make for you.'],
-        'apothecary' => ['name' => 'Apothecary', 'sub' => 'Shop', 'blurb' => 'Presets, packs, source code and gift cards, bottled and labelled.'],
+        'apothecary' => ['name' => 'Code Shop', 'sub' => 'Digital products', 'blurb' => 'Source code, ready-made websites, modules and UI templates.'],
         'observatory' => ['name' => 'Observatory', 'sub' => 'Academy', 'blurb' => 'Each course is a planet, each lesson a star.'],
         'study' => ['name' => 'Study', 'sub' => 'Tricks', 'blurb' => 'Short tricks pinned to the desk.'],
         'post' => ['name' => 'Post Office', 'sub' => 'Contact', 'blurb' => 'Tell us about your project. We write back.'],
