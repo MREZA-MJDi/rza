@@ -70,7 +70,6 @@
 
                 <div class="btn-row pj-actions">
                     @if($project->demo_url)<a class="btn" href="{{ $project->demo_url }}" target="_blank" rel="noopener">{{ __('house.library.live_demo') }} <x-icon name="external"/></a>@endif
-                    @if($project->source_url)<a class="btn btn--ghost" href="{{ $project->source_url }}" target="_blank" rel="noopener"><x-icon name="github"/> {{ __('house.library.view_source') }}</a>@endif
                 </div>
             </div>
 

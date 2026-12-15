@@ -8,10 +8,21 @@ use Illuminate\Database\Eloquent\Model;
 
 class StudioLead extends Model
 {
-    protected $fillable = ['brand', 'contact', 'service', 'scope', 'brief'];
+    protected $fillable = [
+        'brand',
+        'contact',
+        'service',
+        'scope',
+        'brief',
+        'status',
+        'admin_note',
+    ];
 
     protected function casts(): array
     {
-        return ['service' => LeadService::class, 'scope' => LeadScope::class];
+        return [
+            'service' => LeadService::class,
+            'scope' => LeadScope::class,
+        ];
     }
 }

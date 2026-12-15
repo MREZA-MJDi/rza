@@ -1,79 +1,105 @@
-# رِزآ | سایت و پنل مدیریت (لاراول)
+# RZA — Digital Product Studio
 
-سایت کامل استودیو با پنل ادمین واقعی: پروژه‌ها، فروشگاه با سبد خرید و سفارش و دانلود امن، آکادمی (دوره و جلسه)، ترفندها، فرم سفارش پروژه و اعلان تلگرام.
+RZA is a Laravel application for a digital product studio. It combines a public studio website, project inquiry intake, a product catalog, customer accounts, an admin workspace and the existing invitation/product modules.
 
-> **وضعیت تست:** همه‌ی فایل‌های PHP با `php -l` چک شدن و عبارت‌های Blade هم با یک مبدل ساده لینت شدن، ولی پروژه داخل لاراول واقعی **اجرا نشده** (محیط ساخت به Composer دسترسی نداشت). اولین کار بعد از نصب: `php artisan test`.
+The public website is designed to explain the work, show only approved case studies and products, and let a prospective client submit a structured project brief. It does not publish repository links or private source code.
 
-## نصب (لاراول ۱۱ یا ۱۲)
+## Requirements
+
+- PHP 8.2+
+- Composer 2
+- Node.js 20+ and npm
+- A database supported by Laravel (SQLite for local development; MySQL or PostgreSQL recommended for production)
+- A web server configured with the document root set to `public/`
+
+## Local setup
 
 ```bash
-composer create-project laravel/laravel rza-studio
-cd rza-studio
-# محتوای این پوشه را روی پروژه کپی کن (User.php و AppServiceProvider.php جایگزین می‌شوند)
-cat env.additions >> .env       # بعد مقدارها را ویرایش کن
+git clone <your-private-or-internal-repository-url>
+cd rza
+cp .env.example .env
+mkdir -p database && touch database/database.sqlite
+composer install
+php artisan key:generate
+npm ci
+npm run build
 php artisan migrate --seed
 php artisan storage:link
 php artisan test
-php artisan serve
 ```
 
-- سایت: `/` — پنل: `/admin/login` (ایمیل و رمز از `ADMIN_EMAIL` و `ADMIN_PASSWORD`)
-- بعد از اولین ورود، **رمز پیش‌فرض را عوض کن**. اگر `.env` را نگذاشتی، رمز `change-me-now` است.
-- محتوای نمونه فقط وقتی ساخته می‌شود که جدول پروژه‌ها خالی باشد. از پنل پاکش کن.
-- آپلود فایل‌های بزرگ (پک تدوین): `upload_max_filesize` و `post_max_size` در PHP را بالا ببر (حداکثر مجاز در فرم ۲۰۰ مگابایت است).
+Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` before the first production seed. The seeder does not create a known default password and does not overwrite an existing administrator password.
 
-## ساختار
+For local development, run the Laravel server, queue worker and Vite together:
 
-| بخش | کجا |
-|---|---|
-| مدل‌ها و مایگریشن‌ها | `app/Models`، `database/migrations` |
-| سایت عمومی | `app/Http/Controllers/*`، `resources/views/{pages,shop,courses,tricks,portfolio}` (طراحی فرانت: `FRONTEND.md`) |
-| پنل ادمین | `app/Http/Controllers/Admin/*`، `resources/views/admin` |
-| CRUD ادمین (داده‌محور) | `config/admin.php` + `Admin/ResourceController` |
-| پرداخت | `app/Services/Payment` (کارت‌به‌کارت و زرین‌پال) |
-| تنظیمات استودیو | `config/studio.php` |
+```bash
+composer dev
+```
 
-**افزودن منبع جدید به پنل** (مثلاً «تخفیف‌ها»): مایگریشن و مدل بساز، بعد یک آیتم به `config/admin.php` اضافه کن. فهرست، فرم، اعتبارسنجی و آپلود خودکار ساخته می‌شود.
+## Public site
 
-## جریان فروش
+- `/` — RZA studio home, services, verified work, products and project inquiry form.
+- `/solutions` — public casebook. Only projects marked as published are exposed.
+- `/shop` — software and digital product catalog.
+- `/academy` — learning content.
+- `/tricks` — articles and technical notes.
+- `/sitemap.xml` — sitemap generated from public routes and published content.
+- `/robots.txt` — crawler policy; private account, checkout, admin and download paths are disallowed.
 
-1. مشتری محصول را به سبد می‌اندازد و موبایل/نام می‌دهد، سفارش با وضعیت `pending` ساخته می‌شود و لینک پیگیری (ULID) می‌گیرد.
-2. **کارت‌به‌کارت** (پیش‌فرض): شماره‌ی کارت را می‌بیند، شماره‌ی پیگیری ثبت می‌کند و تو از `/admin/orders` تأیید می‌کنی.
-   **زرین‌پال**: `PAYMENT_DRIVER=zarinpal` و `ZARINPAL_MERCHANT_ID` را بگذار. برگشت از درگاه خودکار تأیید می‌شود.
-3. بعد از پرداخت، لینک دانلود اختصاصی (حداکثر ۵ بار) در صفحه‌ی سفارش فعال می‌شود. فایل‌ها روی دیسک خصوصی هستند و مستقیم در دسترس نیستند.
-4. محصول دستی (مثل گیفت‌کارت): کد را در صفحه‌ی سفارش ادمین بنویس تا مشتری ببیند.
-5. دوره‌ی پولی: به یک محصول وصل می‌شود و بعد از خرید با همان لینک سفارش، برای همان مرورگر باز می‌شود.
+The legacy `/workshop` and `/post-office` paths redirect to the relevant sections on the new home page. `/portfolio` remains a legacy redirect to the storefront; the actual public casebook is `/solutions`.
 
-## صفحه‌ی نمونه‌کار (`/portfolio`) و کنترل آن از داشبورد
+## Project inquiries
 
-صفحه‌ی `/portfolio` (اتاق «کتابخانه» در طراحی House) ساخته شده و کاملاً از دیتابیس و تنظیمات پر می‌شود. صفحه‌ی اختصاصی هر پروژه `/portfolio/{slug}` است.
+The home-page form posts to `POST /studio/leads`. Requests are validated, rate-limited and saved to `studio_leads`. A honeypot field provides basic bot filtering. Public responses expose only the reference number, not the submitted contact details.
 
-**از داشبورد چه چیزی کنترل می‌شود:**
+Administrators can review and update inquiries at:
 
-| کجا در پنل | چه چیزی |
-|---|---|
-| پروژه‌ها | عنوان، دسته، برچسب روی کارت، کارفرما، تکنولوژی‌ها، لینک دمو و سورس، کاور، «ویژه»، «منتشر شود»، ترتیب |
-| پروژه‌ها ← گالری | آپلود چندتایی و حذف تصویرهای پنل Project Gallery |
-| دسته‌بندی پروژه‌ها | دسته‌های سایدبار و شمارنده‌ی هرکدام |
-| تکنولوژی‌ها | نام، نماد، رنگ، ترتیب، فعال/غیرفعال |
-| مراحل فرایند کار | چهار مرحله‌ی Our Process (هر تعدادی که بخواهی) |
-| 🎛 کنترل صفحه‌ی نمونه‌کار | همه‌ی متن‌های کتاب و بخش‌ها، تعداد ویژه‌ها، نمای اولیه (ویژه/همه)، ترتیب (دستی/جدیدترین)، رفتار دکمه‌ی View Project (پر کردن پنل یا رفتن به صفحه‌ی پروژه)، فعال/غیرفعال‌کردن فیلتر و دکمه‌ی دمو، نمایش یا مخفی‌کردن بخش‌های تکنولوژی/جزئیات/فرایند/دعوت به همکاری، منو و آیتم فعالش، دکمه‌ی Let's Talk، فوتر و شبکه‌های اجتماعی |
+- `/admin/studio-leads`
+- `/admin/studio-leads/{id}`
 
-- اسکیمای فیلدهای «کنترل صفحه» در `config/portfolio.php` است؛ فیلد تازه = یک آیتم تازه در همان فایل و فرمش خودکار ساخته می‌شود. مقدارها در جدول `settings` و کش ذخیره می‌شوند.
-- اگر بخشی مخفی شود، ردیف پایین صفحه خودش جا را دوباره تقسیم می‌کند.
-- اگر پروژه تصویر کاور نداشته باشد، کارت از گرادیانت پیش‌فرض استفاده می‌کند.
-- فرانت: `public/css/rooms/library.css` و `public/js/rooms/library.js` (داده را کنترلر می‌سازد و داخل صفحه به‌شکل JSON می‌آید؛ جزئیات در `FRONTEND.md`).
-- اگر قبلاً مایگریشن‌های اول را اجرا کرده‌ای: `php artisan migrate`. محتوای نمونه فقط روی دیتابیس تازه با `migrate --seed` ساخته می‌شود.
-- آدرس‌های قدیمی `/projects` و `/projects/{slug}` با ریدایرکت ۳۰۱ به `/portfolio` می‌روند. `ProjectController` حذف شده است.
+The inbox remains the source of truth even when email is not configured. To receive email notifications, set `STUDIO_LEAD_EMAIL` (or `ADMIN_EMAIL`) and configure the `MAIL_*` environment variables. Production uses the database queue by default; keep a queue worker running:
 
-## قبل از انتشار
+```bash
+php artisan queue:work --sleep=3 --tries=3 --timeout=90
+```
 
-- **زرین‌پال**: آدرس‌ها و فیلدها را با مستندات فعلی زرین‌پال و حالت sandbox تست کن؛ این بخش بدون تست واقعی نوشته شده.
-- `APP_ENV=production`، `APP_DEBUG=false` و HTTPS.
-- سایت عمومی Tailwind و CDN ندارد (CSS ساده و فونت‌های لوکال، بدون build). فقط **پنل ادمین** هنوز Tailwind CDN دارد؛ برای پروداکشن آن را با Vite کامپایل کن.
-- از دیتابیس و پوشه‌ی `storage/app/private` بکاپ منظم بگیر.
-- بخش «کارت‌های لینکی» صفحه‌ی اصلی فعلاً نمایشی است (بک‌اند ندارد). مرحله‌ی بعد: جدول `cards`، لینک اختصاصی و ثبت جواب.
+The inquiry notification is queued. A queue worker is required for delivery; requests are still stored if mail is unavailable.
 
-## بعداً اضافه می‌شود
+## Deploying
 
-کارت‌های لینکی واقعی (ادیتور مشتری، اسلاگ، اعلان جواب)، نقشه‌ی ۱۲ مرحله‌ای ریلز و ابزارها (در دمو هست، اینجا نیست)، و طراحی اختصاصی بقیه‌ی صفحه‌ها، حساب کاربری مشتری، کوپن تخفیف و ایمیل/پیامک.
+See [DEPLOYMENT.md](DEPLOYMENT.md) for the production checklist, Nginx example, queue worker and safe update commands.
+
+Minimum production environment:
+
+- `APP_ENV=production`
+- `APP_DEBUG=false`
+- `APP_URL=https://your-domain.example`
+- A stable `APP_KEY` (never regenerate it on an existing installation)
+- Production database credentials
+- `ADMIN_EMAIL` and a strong `ADMIN_PASSWORD` only for first administrator creation
+- SMTP settings and `STUDIO_LEAD_EMAIL` for inquiry notifications
+- `QUEUE_CONNECTION=database` plus a supervised queue worker
+- HTTPS and a web server document root pointing to `public/`
+
+Build assets during deployment with `npm ci && npm run build`. The app uses locally built CSS and local font files for its public UI; it does not require Google Fonts or Tailwind CDN for the new home, storefront shell or admin shell.
+
+## Payments
+
+The default payment driver is `manual`. Do not enable a live Zarinpal integration until merchant credentials, callback URLs, amount verification and sandbox/live transactions have been tested against the provider's current requirements. The repository's earlier payment flow was not verified as production-ready. Never describe a payment as successful based only on a browser redirect; verify it server-side.
+
+## Portfolio and public proof
+
+Only publish projects for which the studio has permission to show the material. Remove customer names, credentials, private URLs and confidential screenshots unless disclosure is authorized. Do not invent metrics, testimonials or client logos. A concept, internal product and completed client delivery must be labeled distinctly.
+
+The public site intentionally does not expose GitHub repository links or source-code URLs. Software products should be listed for sale only after their demo, installation instructions, license terms, version and support scope are ready.
+
+## Testing
+
+```bash
+composer validate --strict
+npm ci
+npm run build
+php artisan test
+```
+
+GitHub Actions runs the build and Laravel test suite on pushes and pull requests.

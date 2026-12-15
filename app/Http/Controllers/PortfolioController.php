@@ -38,7 +38,6 @@ class PortfolioController extends Controller
                 'g' => self::GRADIENTS[$project->id % count(self::GRADIENTS)],
                 'img' => $project->coverUrl(),
                 'demo' => $project->demo_url ?: '#',
-                'src' => $project->source_url ?: '#',
                 'page' => route('portfolio.show', $project),
                 'gl' => $project->images->map->url()->values()->all(),
                 'f' => (bool) $project->is_featured,
@@ -74,7 +73,6 @@ class PortfolioController extends Controller
             'image' => $project->coverUrl(),
             'gallery' => $project->images->map->url()->values()->all(),
             'demo' => $project->demo_url,
-            'source' => $project->source_url,
             'featured' => (bool) $project->is_featured,
             'status' => $project->status,
             'features' => [

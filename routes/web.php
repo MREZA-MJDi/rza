@@ -5,7 +5,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\DownloadController;
-use App\Http\Controllers\HomeController;
+use App\Http\Controllers\StudioPageController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PortfolioController;
@@ -42,11 +42,11 @@ Route::middleware('auth')->group(function () {
 });
 
 /* ---------- سایت عمومی ---------- */
-Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/', [StudioPageController::class, 'home'])->name('home');
 
 // Rooms without a controller (static front-end pages)
-Route::view('/workshop', 'pages.workshop')->name('workshop');
-Route::view('/post-office', 'pages.post')->name('post');
+Route::redirect('/workshop', '/#services', 301)->name('workshop');
+Route::redirect('/post-office', '/#contact', 301)->name('post');
 
 // Old /projects URLs now live in the Library (kept so existing links do not break)
 Route::redirect('/projects', '/solutions', 301)->name('projects.index');
@@ -105,6 +105,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('requests/{serviceRequest}', [Admin\RequestController::class, 'show'])->name('requests.show');
         Route::post('requests/{serviceRequest}', [Admin\RequestController::class, 'update'])->name('requests.update');
 
+        Route::get('studio-leads', [Admin\StudioLeadController::class, 'index'])->name('studio-leads.index');
+        Route::get('studio-leads/{studioLead}', [Admin\StudioLeadController::class, 'show'])->name('studio-leads.show');
+        Route::post('studio-leads/{studioLead}', [Admin\StudioLeadController::class, 'update'])->name('studio-leads.update');
+
         Route::prefix('r/{resource}')->name('resource.')->group(function () {
             Route::get('/', [Admin\ResourceController::class, 'index'])->name('index');
             Route::get('create', [Admin\ResourceController::class, 'create'])->name('create');
@@ -115,5 +119,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         });
     });
 });
+
+    require __DIR__.'/studio.php';
 
 }); // end SetLocale group

@@ -88,13 +88,17 @@ class StudioTest extends TestCase
     public function test_public_pages_render(): void
     {
         $this->seed();
-        foreach (['/', '/workshop', '/portfolio', '/shop', '/academy', '/tricks', '/post-office', '/cart'] as $url) {
+        foreach (['/', '/solutions', '/shop', '/academy', '/tricks', '/cart'] as $url) {
             $this->get($url)->assertOk();
         }
+
+        $this->get('/portfolio')->assertStatus(301)->assertRedirect('/shop');
+        $this->get('/workshop')->assertStatus(301)->assertRedirect('/#services');
+        $this->get('/post-office')->assertStatus(301)->assertRedirect('/#contact');
     }
 
     public function test_old_projects_urls_redirect_to_the_library(): void
     {
-        $this->get('/projects')->assertStatus(301)->assertRedirect('/portfolio');
+        $this->get('/projects')->assertStatus(301)->assertRedirect('/solutions');
     }
 }
