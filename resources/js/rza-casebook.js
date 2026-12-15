@@ -83,7 +83,6 @@
             setText('client', data.client);
             setText('tech', data.tech);
             setLink('live', data.live);
-            setLink('source', data.source);
             const gallery = $('[data-detail="gallery"]', detailPanel);
             if (gallery && data.gallery && data.gallery.length) {
                 const alt = $('img', gallery) ? $('img', gallery).alt : '';

@@ -20,9 +20,6 @@
                 @if(!empty($project['live_url']))
                     <a class="rza-paper-link" href="{{ $project['live_url'] }}" target="_blank" rel="noopener noreferrer">{{ __('rza.show.live') }} ↗</a>
                 @endif
-                @if(!empty($project['source_url']))
-                    <a class="rza-paper-link" href="{{ $project['source_url'] }}" target="_blank" rel="noopener noreferrer">{{ __('rza.show.source') }} ↗</a>
-                @endif
                 @if(!empty($project['video']))
                     <button class="rza-paper-link" type="button" data-open-video data-video-title="{{ $project['name'] }}" data-video-url="{{ $project['video'] }}">{{ __('rza.show.watch') }} ▷</button>
                 @endif

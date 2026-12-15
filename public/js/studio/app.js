@@ -1464,7 +1464,7 @@ window.$el = window.$el || (id => document.getElementById(id) || document.create
             modal.classList.remove('flex');
         }
 
-        async function submitStudioRequest(e) {
+        async async function submitStudioRequest(e) {
             e.preventDefault();
             const form = e.target;
             const button = form.querySelector('[type="submit"]');

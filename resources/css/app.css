@@ -5,7 +5,74 @@
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
+@font-face {
+    font-family: 'RzaVazir';
+    src: url('/fonts/vazirmatn-arabic-400-normal.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'RzaVazir';
+    src: url('/fonts/vazirmatn-arabic-500-normal.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'RzaVazir';
+    src: url('/fonts/vazirmatn-arabic-700-normal.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'RzaSerif';
+    src: url('/fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'RzaSerif';
+    src: url('/fonts/cormorant-garamond-latin-700-normal.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'RzaMono';
+    src: url('/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'RzaVazir', Tahoma, ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'RzaSerif', Georgia, serif;
+    --font-mono: 'RzaMono', ui-monospace, monospace;
+
+    --color-void: #090909;
+    --color-parchment: #f2eee9;
+    --color-limeNeon: #c51f43;
+    --color-orangeBlast: #c51f43;
+    --color-terracotta: #7d2739;
+    --color-amberTech: #b89c91;
+    --color-sageTech: #777a72;
+    --color-greyTech: #d7d1ca;
+}
+
+html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+    background: #090909;
+    color: #f2eee9;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+::selection {
+    background: #c51f43;
+    color: #fff;
 }

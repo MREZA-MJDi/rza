@@ -6,7 +6,6 @@
         'social_telegram' => ['label' => 'Telegram', 'icon' => '➤'],
         'social_linkedin' => ['label' => 'LinkedIn', 'icon' => 'in'],
         'social_youtube' => ['label' => 'YouTube', 'icon' => '▶'],
-        'social_github' => ['label' => 'GitHub', 'icon' => '⌘'],
     ];
 @endphp
 

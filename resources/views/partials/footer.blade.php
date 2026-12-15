@@ -1,27 +1,28 @@
 @php
-    $telegram = config('studio.telegram_url');
-    $instagram = config('studio.instagram_url');
+    $fa = app()->isLocale('fa');
 @endphp
-<footer class="ft">
-    <div class="ft-in">
-        <div>
-            <a class="lg" href="{{ route('home') }}"><b>RZA</b> {{ __('house.brand.house') }}</a>
-            <small>{{ __('house.brand.tagline') }}</small>
-        </div>
 
-        <nav class="ft-links" aria-label="{{ __('house.nav.footer') }}">
-            @foreach(config('rooms.items') as $key => $item)
-                <a href="{{ route($item['route']) }}">{{ __("house.rooms.{$key}.name") }}</a>
-            @endforeach
-        </nav>
-
-        <div class="soc">
-            @if($telegram)<a href="{{ $telegram }}" target="_blank" rel="noopener" aria-label="Telegram"><x-icon name="telegram"/></a>@endif
-            @if($instagram)<a href="{{ $instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><x-icon name="instagram"/></a>@endif
-        </div>
+<footer class="rza-legacy-footer">
+    <div class="rza-legacy-footer-main">
+        <a class="rza-legacy-footer-brand" href="{{ route('home') }}">RZA<span>®</span></a>
+        <p>{{ $fa ? 'از مسئله واقعی شروع می‌کنیم؛ با محدوده روشن، اجرای فنی و تحویل قابل بررسی.' : 'We start with a real problem, define the scope, engineer the solution and make delivery verifiable.' }}</p>
+        <a class="rza-legacy-footer-cta" href="{{ route('home') }}#contact">{{ $fa ? 'شروع همکاری' : 'Start a project' }} ↗</a>
     </div>
-    <div class="ft-in" style="margin-top:var(--s-4)">
-        <small>&copy; {{ date('Y') }} {{ __('house.brand.full') }}. {{ __('house.common.rights') }}</small>
-        <small><a href="{{ route('admin.login') }}" rel="nofollow">{{ __('house.common.admin') }}</a></small>
+    <div class="rza-legacy-footer-bottom">
+        <span>© {{ date('Y') }} RZA DIGITAL STUDIO</span>
+        <nav aria-label="{{ $fa ? 'پیوندهای پایانی' : 'Footer links' }}">
+            <a href="{{ route('portfolio.index') }}">{{ $fa ? 'راهکارها' : 'Work' }}</a>
+            <a href="{{ route('shop.index') }}">{{ $fa ? 'محصولات' : 'Products' }}</a>
+            @if (config('studio.contact_email'))
+                <a href="mailto:{{ config('studio.contact_email') }}">{{ config('studio.contact_email') }}</a>
+            @endif
+            @if (config('studio.telegram_url'))
+                <a href="{{ config('studio.telegram_url') }}" target="_blank" rel="noopener">Telegram</a>
+            @endif
+            @if (config('studio.instagram_url'))
+                <a href="{{ config('studio.instagram_url') }}" target="_blank" rel="noopener">Instagram</a>
+            @endif
+            <a href="{{ route('admin.login') }}" rel="nofollow">{{ $fa ? 'ورود مدیریت' : 'Admin' }}</a>
+        </nav>
     </div>
 </footer>

@@ -1,25 +1,40 @@
 @php
+    $fa = app()->isLocale('fa');
     $ledgerCount = app(\App\Services\Cart::class)->count();
 @endphp
-<header class="hd">
-    <a class="lg" href="{{ route('home') }}" aria-label="{{ __('house.brand.full') }}"><b>RZA</b> {{ __('house.brand.house') }}</a>
 
-    <nav class="rooms" aria-label="{{ __('house.nav.label') }}">
-        @foreach(config('rooms.items') as $key => $item)
-            <a href="{{ route($item['route']) }}" style="--k:var(--ac-{{ $key }})" @if($room === $key) aria-current="page" @endif>
-                <b>{{ __("house.rooms.{$key}.name") }}</b>
-                <small>{{ __("house.rooms.{$key}.sub") }}</small>
-            </a>
-        @endforeach
+<header class="rza-legacy-header">
+    <a class="rza-legacy-brand" href="{{ route('home') }}" aria-label="RZA">
+        <strong>RZA<span>®</span></strong>
+        <small>DIGITAL PRODUCT STUDIO</small>
+    </a>
+
+    <nav class="rza-legacy-nav" aria-label="{{ $fa ? 'ناوبری اصلی' : 'Main navigation' }}">
+        <a href="{{ route('home') }}#services">{{ $fa ? 'خدمات' : 'Services' }}</a>
+        <a href="{{ route('portfolio.index') }}">{{ $fa ? 'راهکارها' : 'Selected work' }}</a>
+        <a href="{{ route('shop.index') }}">{{ $fa ? 'محصولات' : 'Products' }}</a>
+        <a href="{{ route('courses.index') }}">{{ $fa ? 'آکادمی' : 'Academy' }}</a>
+        <a href="{{ route('posts.index') }}">{{ $fa ? 'یادداشت‌ها' : 'Notes' }}</a>
     </nav>
 
-    <a class="invitation-link" href="{{ auth()->check() ? route('invitations.index') : route('login') }}" style="white-space:nowrap">{{ app()->isLocale('fa') ? 'دعوت‌نامه‌ساز' : 'Invitation Studio' }}</a>
-    <a class="ledger-btn" href="{{ route('cart.show') }}" aria-label="{{ __('house.nav.ledger') }}">
-        <x-icon name="ledger"/> {{ __('house.nav.ledger') }} <i>{{ $ledgerCount }}</i>
-    </a>
-    <div class="header-tools">
-        <a href="{{ url('/lang/' . (app()->isLocale('fa') ? 'en' : 'fa')) }}" aria-label="{{ app()->isLocale('fa') ? 'Switch to English' : 'تغییر زبان به فارسی' }}">{{ app()->isLocale('fa') ? 'EN' : 'فا' }}</a>
-        <a href="{{ auth()->check() ? route('account') : route('login') }}">{{ auth()->check() ? (app()->isLocale('fa') ? 'حساب من' : 'My account') : (app()->isLocale('fa') ? 'ورود' : 'Sign in') }}</a>
-        @guest<a href="{{ route('register') }}">{{ app()->isLocale('fa') ? 'ثبت‌نام' : 'Register' }}</a>@endguest
+    <div class="rza-legacy-actions">
+        <a class="rza-legacy-lang" href="{{ route('lang.switch', ['locale' => $fa ? 'en' : 'fa']) }}">{{ $fa ? 'EN' : 'فا' }}</a>
+        <a class="rza-legacy-account" href="{{ auth()->check() ? route('account') : route('login') }}">{{ auth()->check() ? ($fa ? 'حساب من' : 'Account') : ($fa ? 'ورود' : 'Sign in') }}</a>
+        <a class="rza-legacy-cart" href="{{ route('cart.show') }}" aria-label="{{ $fa ? 'سبد خرید' : 'Cart' }}">
+            {{ $fa ? 'سبد' : 'Cart' }} <b>{{ $ledgerCount }}</b>
+        </a>
+        <a class="rza-legacy-cta" href="{{ route('home') }}#contact">{{ $fa ? 'تعریف پروژه' : 'Start a project' }} ↗</a>
+        <button class="rza-legacy-menu" type="button" aria-expanded="false" aria-controls="rza-legacy-mobile" data-rza-legacy-menu aria-label="{{ $fa ? 'باز کردن منو' : 'Open menu' }}">
+            <span></span><span></span>
+        </button>
     </div>
 </header>
+
+<nav class="rza-legacy-mobile" id="rza-legacy-mobile" hidden aria-label="{{ $fa ? 'منوی موبایل' : 'Mobile navigation' }}">
+    <a href="{{ route('home') }}#services">{{ $fa ? 'خدمات' : 'Services' }}</a>
+    <a href="{{ route('portfolio.index') }}">{{ $fa ? 'راهکارها' : 'Selected work' }}</a>
+    <a href="{{ route('shop.index') }}">{{ $fa ? 'محصولات نرم‌افزاری' : 'Software products' }}</a>
+    <a href="{{ route('courses.index') }}">{{ $fa ? 'آکادمی' : 'Academy' }}</a>
+    <a href="{{ route('posts.index') }}">{{ $fa ? 'یادداشت‌ها' : 'Notes' }}</a>
+    <a href="{{ route('home') }}#contact">{{ $fa ? 'ثبت درخواست پروژه' : 'Project inquiry' }}</a>
+</nav>

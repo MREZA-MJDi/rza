@@ -98,3 +98,128 @@ html[dir="ltr"] .stage{letter-spacing:0}
 @media(max-width:900px){.side{max-height:none;overflow:visible}}
 
 @media(max-width:900px){.nav a{flex:none;white-space:nowrap}}
+
+
+/* RZA editorial direction: obsidian, carmine and restrained wireframe details. */
+:root{
+  --bg:#080808;
+  --edge:rgba(242,238,233,.17);
+  --gold:#c51f43;
+  --ink:#f2eee9;
+  --tx:#f2eee9;
+  --mu:#918b87;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Inter","Vazirmatn",system-ui,sans-serif;
+}
+html[lang=fa]{--serif:"Vazirmatn",Tahoma,sans-serif;--sans:"Vazirmatn",Tahoma,sans-serif}
+body{
+  background:#080808!important;
+  color:#f2eee9!important;
+  font-family:var(--sans);
+}
+.app{
+  max-width:1420px;
+  grid-template-columns:220px minmax(0,1fr);
+  gap:20px;
+  padding:18px;
+}
+.side,.frame{
+  background:#0b0b0b!important;
+  border:1px solid var(--edge)!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.side{
+  top:18px;
+  padding:26px 15px 20px;
+}
+.frame{padding:clamp(22px,3vw,42px);min-height:84vh}
+.logo b{
+  background:none;
+  color:#f2eee9;
+  -webkit-text-fill-color:#f2eee9;
+  font-size:50px;
+  letter-spacing:.12em;
+}
+.logo span{color:#918b87;letter-spacing:.18em}
+.tag,.qt{color:#918b87}
+.nav a{color:#c7c0bb;border-radius:0}
+.nav a:hover{background:rgba(197,31,67,.08);color:#fff}
+.nav a[aria-current=page]{
+  background:rgba(197,31,67,.13);
+  color:#fff;
+  border-color:rgba(197,31,67,.45);
+  box-shadow:inset 2px 0 #c51f43;
+}
+.nav i{color:#c51f43}
+.lg{border-radius:0;border-color:var(--edge);color:#c7c0bb}
+.hd h1,.h2{color:#f2eee9}
+.hd p,.eyebrow{color:#c51f43}
+.pill{border-radius:0;color:#c7c0bb}
+.pill[aria-pressed=true]{background:#c51f43;color:#fff}
+.si,.sbtn{border-radius:0;background:#111;border-color:var(--edge);color:#f2eee9}
+.pc{
+  color:#f2eee9;
+  background:#101010;
+  border:1px solid var(--edge);
+  border-radius:0;
+  box-shadow:none;
+  transition:border-color .25s,transform .25s;
+}
+a.pc:hover{transform:translateY(-3px);border-color:#c51f43}
+.pc h2,.pc .ch span:not(.ic){color:#f2eee9}
+.ic{border-radius:0;background:#1a1013;color:#e13b5a}
+.im{border-radius:0;border-color:var(--edge);background:#090909}
+.go{border-radius:0;background:#111;border-color:#c51f43;color:#fff}
+.tg span{border-radius:0;background:#171717;border-color:var(--edge);color:#c4bbb5}
+.slot{background:#101010;color:#918b87}
+.btns .b1,.pill[aria-pressed=true],.vall{
+  background:#c51f43;
+  color:#fff;
+  border-color:#c51f43;
+  border-radius:0;
+  box-shadow:none;
+}
+.btns a{border-radius:0;border-color:var(--edge);background:#111}
+.btns .b3{color:#d8d0ca}
+.back{color:#c51f43}
+hr,.fs,.project-body{border-color:var(--edge)}
+.sub,.h3,.hd h1{color:#f2eee9}
+.desc,.ab,.intro,.sv p{color:#b4aca6}
+.cs,.stats,.q,.sv{
+  background:#101010;
+  color:#f2eee9;
+  border:1px solid var(--edge);
+  border-radius:0;
+  box-shadow:none;
+}
+.cs>div{background:transparent;border-color:var(--edge)}
+.cs h3,.stats b{color:#f2eee9}
+.cs p,.q span,.stats span{color:#918b87}
+.chips span{border-radius:0;background:#111;color:#d4ccc6;border-color:var(--edge)}
+.md .slot,.md video{border-radius:0;border-color:var(--edge)}
+.th button{border-radius:0;border-color:var(--edge)}
+.th button[aria-current=true]{border-color:#c51f43}
+.ct label{color:#c7c0bb}
+.ct input,.ct select,.ct textarea{
+  border-radius:0;
+  background:#101010;
+  color:#f2eee9;
+  border-color:var(--edge);
+}
+.ct input:focus,.ct select:focus,.ct textarea:focus{border-color:#c51f43}
+.cl a{border-radius:0;border-color:#c51f43}
+.soc svg{color:#918b87}
+.soc a:hover svg{color:#e13b5a}
+.account-nav a{border-radius:0;border-color:var(--edge)}
+.account-nav a:first-child{background:#c51f43;border-color:#c51f43;color:#fff}
+.spine-nav a[aria-current=page]{background:rgba(197,31,67,.13);color:#fff}
+#ls{color:#e13b5a}
+@media(max-width:900px){
+  .app{grid-template-columns:1fr;padding:10px}
+  .side{top:auto}
+  .nav a[aria-current=page]{box-shadow:inset 0 -2px #c51f43}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}

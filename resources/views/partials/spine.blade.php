@@ -1,52 +1,37 @@
 @php
-    $brand = $S['brand_name'] ?? __('house.brand.full');
-    $brandRest = trim(preg_replace('/^RZA\s*/i', '', $brand)) ?: __('house.library.brand_rest');
-
-    $talkUrl = $S['talk_url'] ?? '';
-    if (in_array($talkUrl, ['', '#'], true)) { $talkUrl = route('post'); }
-    $talkLabel = $S['talk_label'] ?? __('house.library.talk');
-
-    $socials = [
-        'github'    => $S['social_github'] ?? '',
-        'linkedin'  => $S['social_linkedin'] ?? '',
-        'instagram' => $S['social_instagram'] ?? '',
-        'youtube'   => $S['social_youtube'] ?? '',
-        'telegram'  => $S['social_telegram'] ?? '',
-    ];
+    $fa = app()->isLocale('fa');
 @endphp
-<aside class="spine">
-    <svg class="prop prop--lantern" aria-hidden="true"><use href="#p-lantern"/></svg>
 
-    <a class="spine-logo" href="{{ route('home') }}" aria-label="{{ $brand }}">
+<aside class="spine rza-casebook-spine">
+    <a class="spine-logo" href="{{ route('home') }}" aria-label="RZA">
         <span class="mk">R<b>Z</b>A</span>
-        <small>{{ $brandRest }}</small>
+        <small>DIGITAL PRODUCT STUDIO</small>
     </a>
-    <p class="spine-tag">{{ __('house.library.tagline') }}</p>
+    <p class="spine-tag">{{ $fa ? 'توسعه نرم‌افزار و سامانه‌های اختصاصی' : 'CUSTOM SOFTWARE & DIGITAL SYSTEMS' }}</p>
 
-    <nav class="spine-nav" aria-label="{{ __('house.nav.label') }}">
-        @foreach(config('rooms.items') as $key => $item)
-            <a href="{{ route($item['route']) }}" @if($room === $key) aria-current="page" @endif>
-                <x-icon :name="$item['icon']"/>
-                <span>{{ __("house.rooms.{$key}.name") }}</span>
-            </a>
-        @endforeach
+    <nav class="spine-nav" aria-label="{{ $fa ? 'ناوبری اصلی' : 'Main navigation' }}">
+        <a href="{{ route('home') }}"><span>⌂</span><span>{{ $fa ? 'خانه' : 'Home' }}</span></a>
+        <a href="{{ route('home') }}#services"><span>⌘</span><span>{{ $fa ? 'خدمات' : 'Services' }}</span></a>
+        <a href="{{ route('portfolio.index') }}" aria-current="page"><span>✦</span><span>{{ $fa ? 'راهکارها' : 'Selected work' }}</span></a>
+        <a href="{{ route('shop.index') }}"><span>◇</span><span>{{ $fa ? 'محصولات' : 'Products' }}</span></a>
+        <a href="{{ route('courses.index') }}"><span>✎</span><span>{{ $fa ? 'آکادمی' : 'Academy' }}</span></a>
+        <a href="{{ route('posts.index') }}"><span>▤</span><span>{{ $fa ? 'یادداشت‌ها' : 'Notes' }}</span></a>
     </nav>
 
-    <a class="btn btn--block spine-talk" href="{{ $talkUrl }}">{{ $talkLabel }} <x-icon name="send" class="flip-rtl"/></a>
+    <a class="btn btn--block spine-talk" href="{{ route('home') }}#contact">{{ $fa ? 'تعریف پروژه' : 'Start a project' }} ↗</a>
 
     <div class="spine-tools">
-        <a href="{{ url('/lang/' . (app()->isLocale('fa') ? 'en' : 'fa')) }}">{{ app()->isLocale('fa') ? 'English' : 'فارسی' }}</a>
-        <a href="{{ auth()->check() ? route('account') : route('login') }}">{{ auth()->check() ? (app()->isLocale('fa') ? 'حساب من' : 'My account') : (app()->isLocale('fa') ? 'ورود' : 'Sign in') }}</a>
-        @guest<a href="{{ route('register') }}">{{ app()->isLocale('fa') ? 'ثبت‌نام' : 'Create account' }}</a>@endguest
+        <a href="{{ route('lang.switch', ['locale' => $fa ? 'en' : 'fa']) }}">{{ $fa ? 'English' : 'فارسی' }}</a>
+        <a href="{{ auth()->check() ? route('account') : route('login') }}">{{ auth()->check() ? ($fa ? 'حساب من' : 'Account') : ($fa ? 'ورود' : 'Sign in') }}</a>
+        @guest<a href="{{ route('register') }}">{{ $fa ? 'ثبت‌نام' : 'Create account' }}</a>@endguest
     </div>
 
     <div class="soc spine-soc">
-        @foreach($socials as $name => $url)
-            @if($url)<a href="{{ $url }}" target="_blank" rel="noopener" aria-label="{{ ucfirst($name) }}"><x-icon :name="$name"/></a>@endif
-        @endforeach
+        @if (config('studio.telegram_url'))
+            <a href="{{ config('studio.telegram_url') }}" target="_blank" rel="noopener" aria-label="Telegram"><x-icon name="telegram"/></a>
+        @endif
+        @if (config('studio.instagram_url'))
+            <a href="{{ config('studio.instagram_url') }}" target="_blank" rel="noopener" aria-label="Instagram"><x-icon name="instagram"/></a>
+        @endif
     </div>
-
-    <p class="spine-quote">&ldquo;{{ __('house.library.quote') }}&rdquo;</p>
-
-    <svg class="prop prop--elixir" aria-hidden="true"><use href="#p-elixir"/></svg>
 </aside>
